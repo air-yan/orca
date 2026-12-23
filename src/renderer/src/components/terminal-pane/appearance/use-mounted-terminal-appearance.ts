@@ -3,6 +3,7 @@ import { applyTerminalAppearance } from './terminal-appearance'
 import { useThemeBackgroundStore } from '@/store/appearance/theme-background'
 import { usePluginFontLoadKey } from '@/store/plugins/appearance/plugin-fonts'
 import { useForcedColorsPalette } from '@/hooks/theme/use-forced-colors-palette'
+import { useUserCustomCssRevision } from '@/app-shell/appearance/use-user-custom-css'
 import type { MountedTerminalPaneLifecycleDeps } from '../mounting/terminal-pane-lifecycle-types'
 import type { TerminalPaneLifecycleRefs } from '../mounting/use-terminal-pane-lifecycle-refs'
 
@@ -28,6 +29,8 @@ export function useMountedTerminalAppearance(
   const terminalFontLoadKey = usePluginFontLoadKey(deps.settings?.terminalFontFamily)
   // Why: OS forced colors repaint every pane; the resolver reads the palette itself.
   const forcedColors = useForcedColorsPalette()
+  // Why: ~/.orca/custom.css may define --orca-terminal-* tokens and hot-reload while panes are mounted.
+  const userCustomCssRevision = useUserCustomCssRevision()
   useEffect(() => {
     const manager = deps.managerRef.current
     const currentSettings = deps.settingsRef.current
@@ -54,6 +57,7 @@ export function useMountedTerminalAppearance(
     themeBackgroundActive,
     terminalFontLoadKey,
     forcedColors,
+    userCustomCssRevision,
     deps.systemPrefersDark,
     deps.effectiveMacOptionAsAlt,
     deps.managerRef,

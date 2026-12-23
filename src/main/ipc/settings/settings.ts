@@ -10,6 +10,7 @@ import {
   withPerfNoticeOff
 } from '../../../shared/perf-notices/perf-notice-settings'
 import { registerLazySettingsImportAndAppIconHandlers } from './lazy-settings-import-and-app-icon-ipc'
+import { registerUserCustomCssHandlers } from '../user-custom-css'
 import type { AgentAwakeService } from '../../power/agent-awake-service'
 import { normalizeComputerAwakeMode } from '../../../shared/app-lifecycle/computer-awake-mode'
 import { applyAutomaticUpdatesSetting } from '../../updater/updater-service-slot'
@@ -36,6 +37,7 @@ export function registerSettingsHandlers(
   agentAwakeService?: AgentAwakeService
 ): void {
   registerLazySettingsImportAndAppIconHandlers(store)
+  registerUserCustomCssHandlers()
   ipcMain.handle(
     'agentAwake:getStatus',
     () => agentAwakeService?.getStatus() ?? { mode: 'off', active: false }

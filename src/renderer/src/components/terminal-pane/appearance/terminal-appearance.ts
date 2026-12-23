@@ -37,6 +37,7 @@ import { normalizeTerminalLineHeight } from '../../../../../shared/terminal/appe
 import { maybePushMode2031Flip } from '../emulation/terminal-mode-2031-replies'
 import { resolveTerminalInlineImagesEnabled } from '../../../../../shared/terminal/images/terminal-inline-images-settings'
 import { windowBackdropActive } from '@/app-shell/appearance/window-backdrop'
+import { readUserCustomCssTerminalOverrides } from '@/app-shell/appearance/use-user-custom-css'
 import { getTerminalFontSizeOverride } from './terminal-font-size-overrides'
 import {
   composeActiveTerminalTheme,
@@ -91,7 +92,14 @@ export function applyTerminalAppearance(
   const appearance = resolveEffectiveTerminalAppearance(configuredSettings, systemPrefersDark)
   const settings = terminalSettingsUnderForcedColors(configuredSettings, appearance)
   const paneStyles = resolvePaneStyleOptions(settings)
-  const theme = composeActiveTerminalTheme(appearance.theme, settings)
+  const customTerminalOverrides = appearance.forcedColors
+    ? null
+    : readUserCustomCssTerminalOverrides()
+  const baseTerminalTheme =
+    appearance.theme && customTerminalOverrides
+      ? { ...appearance.theme, ...customTerminalOverrides }
+      : appearance.theme
+  const theme = composeActiveTerminalTheme(baseTerminalTheme, settings)
   publishTerminalViewAttributes(theme, appearance.mode, settings)
   const paneBackground = theme?.background ?? '#000000'
   publishTerminalPaneSurface(paneBackground)
@@ -100,7 +108,7 @@ export function applyTerminalAppearance(
   // Why forced colors: the OS canvas must stay opaque over window material or a theme image.
   const backdropActive = !appearance.forcedColors && windowBackdropActive()
   const xtermTheme = backdropActive
-    ? composeActiveTerminalTheme(appearance.theme, { ...settings, terminalBackgroundOpacity: 0 })
+    ? composeActiveTerminalTheme(baseTerminalTheme, { ...settings, terminalBackgroundOpacity: 0 })
     : theme
 
   const terminalFontWeights = resolveTerminalFontWeights(
