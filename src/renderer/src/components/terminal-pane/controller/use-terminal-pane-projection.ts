@@ -1,5 +1,6 @@
 import { resolveTerminalPaneAppearance } from '../appearance/resolve-terminal-pane-appearance'
 import { useForcedColorsPalette } from '@/hooks/theme/use-forced-colors-palette'
+import { useUserCustomCssRevision } from '@/app-shell/appearance/use-user-custom-css'
 import { useSshReconnectErrorOwnership } from '../errors/use-ssh-reconnect-error-ownership'
 import { useTerminalPaneChatProjection } from '../chat/use-terminal-pane-chat-projection'
 
@@ -41,8 +42,9 @@ export function useTerminalPaneProjection(controller: TerminalPaneMobileControll
     terminalTab,
     worktreeId
   } = controller
-  // Why: the pane title's surface follows forced colors, so a toggle must re-render it.
+  // Why: the pane title's surface follows forced colors and custom CSS terminal background, so changes re-render it.
   const forcedColors = useForcedColorsPalette()
+  useUserCustomCssRevision()
 
   const {
     effectiveAppearance,

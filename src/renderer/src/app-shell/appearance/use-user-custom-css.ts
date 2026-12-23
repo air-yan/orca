@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import type { ITheme } from '@xterm/xterm'
 import { HEX_COLOR_RE } from '../../../../shared/color/color-validation'
-
-const STYLE_ELEMENT_ID = 'orca-user-custom-css'
+import { syncTitleBarOverlayColors } from '../chrome/sync-title-bar-overlay-colors'
+import { USER_CUSTOM_CSS_STYLE_ID, useUserCustomCssOptics } from './use-user-custom-css-optics'
 
 let revision = 0
 const listeners = new Set<() => void>()
@@ -25,18 +25,25 @@ function getSnapshot(): number {
   return revision
 }
 
+function hasUserCustomCss(): boolean {
+  return (
+    typeof document !== 'undefined' && document.getElementById(USER_CUSTOM_CSS_STYLE_ID) !== null
+  )
+}
+
 function applyUserCustomCss(css: string | null): void {
-  const existing = document.getElementById(STYLE_ELEMENT_ID)
+  const existing = document.getElementById(USER_CUSTOM_CSS_STYLE_ID)
   if (!css) {
     if (!existing) {
       return
     }
     existing.remove()
     emitChange()
+    syncTitleBarOverlayColors()
     return
   }
   const styleEl = existing instanceof HTMLStyleElement ? existing : document.createElement('style')
-  styleEl.id = STYLE_ELEMENT_ID
+  styleEl.id = USER_CUSTOM_CSS_STYLE_ID
   styleEl.dataset.userCustomCss = ''
   const changed = styleEl.textContent !== css || styleEl.parentElement !== document.head
   if (styleEl.textContent !== css) {
@@ -47,6 +54,7 @@ function applyUserCustomCss(css: string | null): void {
   }
   if (changed) {
     emitChange()
+    syncTitleBarOverlayColors()
   }
 }
 
@@ -56,46 +64,99 @@ export function useUserCustomCssRevision(): number {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }
 
+type HexTerminalThemeKey =
+  | 'background'
+  | 'foreground'
+  | 'cursor'
+  | 'cursorAccent'
+  | 'black'
+  | 'red'
+  | 'green'
+  | 'yellow'
+  | 'blue'
+  | 'magenta'
+  | 'cyan'
+  | 'white'
+  | 'brightBlack'
+  | 'brightRed'
+  | 'brightGreen'
+  | 'brightYellow'
+  | 'brightBlue'
+  | 'brightMagenta'
+  | 'brightCyan'
+  | 'brightWhite'
+
+type CssColorTerminalThemeKey =
+  | 'selectionBackground'
+  | 'selectionForeground'
+  | 'selectionInactiveBackground'
+
+export type UserCustomCssTerminalOverrides = Partial<
+  Pick<ITheme, HexTerminalThemeKey | CssColorTerminalThemeKey>
+>
+
+const HEX_TERMINAL_OVERRIDE_VARS: readonly (readonly [string, HexTerminalThemeKey])[] = [
+  ['--orca-terminal-background', 'background'],
+  ['--orca-terminal-foreground', 'foreground'],
+  ['--orca-terminal-cursor', 'cursor'],
+  ['--orca-terminal-cursor-accent', 'cursorAccent'],
+  ['--orca-terminal-black', 'black'],
+  ['--orca-terminal-red', 'red'],
+  ['--orca-terminal-green', 'green'],
+  ['--orca-terminal-yellow', 'yellow'],
+  ['--orca-terminal-blue', 'blue'],
+  ['--orca-terminal-magenta', 'magenta'],
+  ['--orca-terminal-cyan', 'cyan'],
+  ['--orca-terminal-white', 'white'],
+  ['--orca-terminal-bright-black', 'brightBlack'],
+  ['--orca-terminal-bright-red', 'brightRed'],
+  ['--orca-terminal-bright-green', 'brightGreen'],
+  ['--orca-terminal-bright-yellow', 'brightYellow'],
+  ['--orca-terminal-bright-blue', 'brightBlue'],
+  ['--orca-terminal-bright-magenta', 'brightMagenta'],
+  ['--orca-terminal-bright-cyan', 'brightCyan'],
+  ['--orca-terminal-bright-white', 'brightWhite']
+]
+
+const CSS_COLOR_TERMINAL_OVERRIDE_VARS: readonly (readonly [string, CssColorTerminalThemeKey])[] = [
+  ['--orca-terminal-selection-background', 'selectionBackground'],
+  ['--orca-terminal-selection-foreground', 'selectionForeground'],
+  ['--orca-terminal-selection-inactive-background', 'selectionInactiveBackground']
+]
+
 /**
  * Optional terminal palette overrides declared in ~/.orca/custom.css so xterm
- * canvas panes can match a custom shell palette seamlessly:
- *   --orca-terminal-background: #0e1017;
- *   --orca-terminal-foreground: #f1f3f9;
- *   --orca-terminal-cursor: #669df6;
- *   --orca-terminal-selection-background: rgba(102, 157, 246, 0.28);
+ * canvas panes (and full 16-color ANSI TUIs) match a custom shell palette seamlessly.
  */
-export function readUserCustomCssTerminalOverrides(): Partial<
-  Pick<ITheme, 'background' | 'foreground' | 'cursor' | 'selectionBackground'>
-> | null {
-  if (typeof document === 'undefined' || !document.getElementById(STYLE_ELEMENT_ID)) {
+export function readUserCustomCssTerminalOverrides(): UserCustomCssTerminalOverrides | null {
+  if (!hasUserCustomCss()) {
     return null
   }
   const styles = window.getComputedStyle(document.documentElement)
-  const background = styles.getPropertyValue('--orca-terminal-background').trim()
-  const foreground = styles.getPropertyValue('--orca-terminal-foreground').trim()
-  const cursor = styles.getPropertyValue('--orca-terminal-cursor').trim()
-  const selectionBackground = styles.getPropertyValue('--orca-terminal-selection-background').trim()
+  const overrides: UserCustomCssTerminalOverrides = {}
 
-  const overrides: Partial<
-    Pick<ITheme, 'background' | 'foreground' | 'cursor' | 'selectionBackground'>
-  > = {}
-  if (HEX_COLOR_RE.test(background)) {
-    overrides.background = background
+  for (const [cssVar, themeKey] of HEX_TERMINAL_OVERRIDE_VARS) {
+    const raw = styles.getPropertyValue(cssVar).trim()
+    if (HEX_COLOR_RE.test(raw)) {
+      overrides[themeKey] = raw.startsWith('#') ? raw : `#${raw}`
+    }
   }
-  if (HEX_COLOR_RE.test(foreground)) {
-    overrides.foreground = foreground
+
+  for (const [cssVar, themeKey] of CSS_COLOR_TERMINAL_OVERRIDE_VARS) {
+    const raw = styles.getPropertyValue(cssVar).trim()
+    if (raw.length > 0) {
+      overrides[themeKey] = raw
+    }
   }
-  if (HEX_COLOR_RE.test(cursor)) {
-    overrides.cursor = cursor
-  }
-  if (selectionBackground.length > 0) {
-    overrides.selectionBackground = selectionBackground
-  }
+
   return Object.keys(overrides).length > 0 ? overrides : null
 }
 
-/** Loads ~/.orca/custom.css after main.css and hot-reloads it on file save. */
+/** Loads ~/.orca/custom.css after main.css, hot-reloads on save, and enables opt-in pointer optics. */
 export function useUserCustomCss(): void {
+  const customCssRevision = useUserCustomCssRevision()
+  useUserCustomCssOptics(customCssRevision)
+
   useEffect(() => {
     const bridge = window.api?.customCss
     if (!bridge) {
@@ -124,4 +185,26 @@ export function useUserCustomCss(): void {
       unsubscribe()
     }
   }, [])
+
+  // Why: child terminal effects can run before App's useAppThemePaint toggles `html.dark`.
+  // Observing dark-class flips while custom CSS is mounted ensures xterm re-reads mode-scoped tokens.
+  useEffect(() => {
+    if (!hasUserCustomCss() || typeof MutationObserver === 'undefined') {
+      return
+    }
+    const root = document.documentElement
+    let lastDark = root.classList.contains('dark')
+    const observer = new MutationObserver(() => {
+      const nextDark = root.classList.contains('dark')
+      if (nextDark !== lastDark) {
+        lastDark = nextDark
+        emitChange()
+        syncTitleBarOverlayColors()
+      }
+    })
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => {
+      observer.disconnect()
+    }
+  }, [customCssRevision])
 }

@@ -5,12 +5,15 @@ import { subscribeToPublishedTerminalViewAttributes } from './terminal-view-attr
 import { remoteRuntimeTerminalColorPush } from '../../../runtime/hosted-terminals/streams/remote-runtime-terminal-color-push'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useForcedColorsPalette } from '@/hooks/theme/use-forced-colors-palette'
+import { useUserCustomCssRevision } from '@/app-shell/appearance/use-user-custom-css'
 
 /** Reports this window's terminal theme to its own host and to every paired host. */
 export function useTerminalViewerColorPublication(): void {
   const settings = useAppStoreKey('settings')
   // Why: a contrast-theme change re-publishes once the palette cache has refreshed.
   const forcedColors = useForcedColorsPalette()
+  // Why: ~/.orca/custom.css may define --orca-terminal-* tokens and hot-reload or switch dark/light mode.
+  const userCustomCssRevision = useUserCustomCssRevision()
 
   // Publish without open panes so hosts receive theme changes; deduplication makes unrelated preference edits free.
   useEffect(() => {
@@ -24,7 +27,7 @@ export function useTerminalViewerColorPublication(): void {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     mq.addEventListener('change', publish)
     return () => mq.removeEventListener('change', publish)
-  }, [settings, forcedColors])
+  }, [settings, forcedColors, userCustomCssRevision])
 
   useEffect(() => {
     const unsubscribe = subscribeToPublishedTerminalViewAttributes(

@@ -9,6 +9,7 @@ import {
 } from '../../../../../shared/terminal-themes/terminal-title-contrast'
 import type { CSSProperties } from 'react'
 import type { ForcedColorsPalette } from '@/lib/terminal/appearance/forced-colors-terminal-theme'
+import { readUserCustomCssTerminalOverrides } from '@/app-shell/appearance/use-user-custom-css'
 import type { TerminalPaneMobileController } from '../controller/use-terminal-pane-mobile-actions'
 
 // How far a hovered or dragged divider moves toward the mode's contrast color.
@@ -46,7 +47,10 @@ export function resolveTerminalPaneAppearance({
   const effectiveAppearance = settings
     ? resolveEffectiveTerminalAppearance(settings, systemPrefersDark, forcedColors)
     : null
-  const terminalBackground = effectiveAppearance?.theme?.background
+  const customTerminalBackground = effectiveAppearance?.forcedColors
+    ? undefined
+    : readUserCustomCssTerminalOverrides()?.background
+  const terminalBackground = customTerminalBackground ?? effectiveAppearance?.theme?.background
   // Why: forced colors paint the terminal opaque, so the title matches the OS canvas.
   const backgroundOpacity = effectiveAppearance?.forcedColors
     ? undefined
