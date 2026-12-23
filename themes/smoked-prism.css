@@ -1,17 +1,19 @@
 /* ============================================================================
-   Smoked Prism for Orca — Optical Glass, Horizon Aurora & Prismatic Streaks (v3)
+   Smoked Prism v4 for Orca — True Essence Edition
+   Optical Smoked-Glass Architecture, Atmospheric Horizon Aurora, 2-Depth
+   Halftone Stardust, Living Cursor-Tracked 1.5px Prismatic Rims & 22-Slot ANSI
    Install: copy to ~/.orca/custom.css (hot-reloads automatically on save).
 
-   - Dark Mode  (Smoked Obsidian): 5-step obsidian cavity ramp, seamless
-     terminal canvas integration (--orca-terminal-*), 1px optical hairlines,
-     calm primary rail pill, luminous 2px cobalt-cyan secondary selection bar,
-     specular active tabs with prism refraction rim, recessed search well,
-     sculpted smoked-glass floating composer, bottom horizon aurora + halftone
-     stardust matrix + flanking prismatic dispersion streaks, faceted bubbles &
-     markdown optics, and unified frosted menus/dialogs.
-   - Light Mode (Daylight Crystal): crisp cool crystal-glass surfaces, soft
-     blue-slate elevation shadows, delicate daylight prism streaks & optical
-     cobalt accents.
+   - Dark Mode  (Smoked Obsidian): neutral 5-step obsidian cavity ramp
+     (#07080B -> #09090D -> #0B0C10 -> #0D0E13 -> #14151C), razor-thin cool
+     hairlines, 1px top-edge specular catchlights, calm smoked-glass active
+     rows with sharp 2px cobalt-cyan left bar, atmospheric 4-lobe horizon mist
+     + floor refraction rim + halftone stardust with GPU cursor parallax,
+     cursor-tracked 1.5px prismatic refraction rims, full 16-color ANSI palette.
+   - Light Mode (Daylight Crystal): pure-white crystal facets floating over
+     cool mist cavities (#E4ECF7 -> #E9EFF8 -> #EEF3FA -> #F6F8FC -> #FFFFFF),
+     delicate blue-slate ambient occlusion, airy daylight aurora & crisp cobalt
+     optical accents.
    ============================================================================ */
 
 @keyframes sp-aurora-breathe {
@@ -22,18 +24,22 @@
   }
   50% {
     transform: translate3d(0, -3.5%, 0) scaleX(1.03);
-    opacity: calc(var(--sp-aurora-opacity) * 1.14);
+    opacity: calc(var(--sp-aurora-opacity) * 1.12);
   }
 }
 
 /* ----------------------------------------------------------------------------
-   1. Light Mode — Daylight Crystal (Cool Optical Glass)
+   1. Light Mode — Daylight Crystal (Pure-White Crystal Facets on Cool Mist)
    ---------------------------------------------------------------------------- */
 :root {
+  /* Opt-in signal for Orca's zero-jank GPU pointer optics runtime */
+  --sp-pointer-optics: 1;
+
+  /* Motion curves */
   --sp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --sp-ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
 
-  /* Refined geometry & rhythm */
+  /* Refined architectural geometry & spacing rhythm */
   --radius: 0.75rem;
   --shell-card-radius: 13px;
   --shell-card-inset: 7px;
@@ -41,58 +47,86 @@
   --pill-height: 26px;
   --card-gutter: 7px;
 
-  /* Seamless Terminal Canvas Harmonization (Daylight Crystal) */
-  --orca-terminal-background: #f6f9fe;
+  /* Full 22-slot Terminal Palette (Daylight Crystal) */
+  --orca-terminal-background: #f6f8fc;
   --orca-terminal-foreground: #0f172a;
   --orca-terminal-cursor: #2563eb;
+  --orca-terminal-cursor-accent: #ffffff;
   --orca-terminal-selection-background: rgba(37, 99, 235, 0.18);
+  --orca-terminal-selection-inactive-background: rgba(37, 99, 235, 0.09);
+  --orca-terminal-selection-foreground: #0f172a;
+  --orca-terminal-black: #1e293b;
+  --orca-terminal-red: #dc2626;
+  --orca-terminal-green: #059669;
+  --orca-terminal-yellow: #b45309;
+  --orca-terminal-blue: #2563eb;
+  --orca-terminal-magenta: #7c3aed;
+  --orca-terminal-cyan: #0284c7;
+  --orca-terminal-white: #475569;
+  --orca-terminal-bright-black: #64748b;
+  --orca-terminal-bright-red: #ef4444;
+  --orca-terminal-bright-green: #10b981;
+  --orca-terminal-bright-yellow: #d97706;
+  --orca-terminal-bright-blue: #3b82f6;
+  --orca-terminal-bright-magenta: #8b5cf6;
+  --orca-terminal-bright-cyan: #0ea5e9;
+  --orca-terminal-bright-white: #0f172a;
 
-  /* 5-step Daylight Crystal ramp */
-  --shell-frame: #e3ebf6;
-  --worktree-sidebar: #eaf0f8;
+  /* 5-step Daylight Crystal surface ramp */
+  --shell-frame: #e4ecf7;
+  --worktree-sidebar: #e9eff8;
   --worktree-sidebar-foreground: #0f172a;
   --worktree-sidebar-accent: #ffffff;
   --worktree-sidebar-accent-foreground: #0f172a;
   --worktree-sidebar-border: rgba(15, 23, 42, 0.085);
-  --worktree-sidebar-section-divider: rgba(15, 23, 42, 0.105);
+  --worktree-sidebar-section-divider: rgba(15, 23, 42, 0.1);
   --worktree-sidebar-ring: #2563eb;
 
   --sidebar: #eef3fa;
   --sidebar-foreground: #0f172a;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e1eaf7;
+  --sidebar-accent: #e2ebf8;
   --sidebar-accent-foreground: #0f172a;
   --sidebar-border: rgba(15, 23, 42, 0.085);
   --sidebar-ring: #2563eb;
 
-  --background: #f6f9fe;
-  --editor-surface: #fafcff;
+  --background: #f6f8fc;
+  --editor-surface: #fafbfd;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --floating-surface: rgba(255, 255, 255, 0.9);
-  --dialog-surface: rgba(255, 255, 255, 0.95);
-  --panel-surface: rgba(255, 255, 255, 0.95);
-  --floating-border-default: rgba(15, 23, 42, 0.11);
+  --floating-surface: rgba(255, 255, 255, 0.92);
+  --dialog-surface: rgba(255, 255, 255, 0.96);
+  --panel-surface: rgba(255, 255, 255, 0.96);
+  --floating-border-default: rgba(15, 23, 42, 0.105);
   --panel-border-default: rgba(15, 23, 42, 0.12);
-  --menu-border-default: rgba(15, 23, 42, 0.09);
-  --menu-separator-default: rgba(15, 23, 42, 0.075);
+  --menu-border-default: rgba(15, 23, 42, 0.085);
+  --menu-separator-default: rgba(15, 23, 42, 0.07);
 
   --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #e8eff9;
+  --secondary: #ebf1fa;
   --secondary-foreground: #0f172a;
-  --muted: #edf3fb;
+  --muted: #ebf1fa;
   --muted-foreground: #52627a;
-  --accent: #e3ecf9;
+  --accent: #e2ebf8;
   --accent-foreground: #0f172a;
-  --border: rgba(15, 23, 42, 0.09);
-  --input: rgba(15, 23, 42, 0.14);
+  --border: rgba(15, 23, 42, 0.085);
+  --input: rgba(15, 23, 42, 0.13);
   --ring: #2563eb;
   --callout-note: #1d4ed8;
+
+  /* Tab strip & divider contrast */
+  --tab-contrast-mix: 10%;
+  --tab-strip-divider: rgba(15, 23, 42, 0.09);
+  --strip-border: rgba(15, 23, 42, 0.075);
+  --split-divider: rgba(15, 23, 42, 0.13);
+  --split-divider-hover: #2563eb;
+  --orca-terminal-divider-color: rgba(15, 23, 42, 0.12);
+  --orca-terminal-divider-color-strong: #2563eb;
 
   /* Semantic diffs (Daylight Crystal) */
   --diff-added: #059669;
@@ -103,449 +137,411 @@
   --git-decoration-renamed: #0284c7;
   --git-decoration-untracked: #059669;
 
-  /* Optical glass tokens (Light) */
-  --sp-rail-bg: #e1eaf5;
+  /* Optical crystal tokens (Light) */
+  --sp-rail-bg: #e4ecf7;
   --sp-rail-active-bg: #ffffff;
-  --sp-rail-active-border: rgba(37, 99, 235, 0.22);
+  --sp-rail-active-border: rgba(37, 99, 235, 0.2);
   --sp-rail-active-fg: #1d4ed8;
   --sp-well-bg: rgba(15, 23, 42, 0.048);
   --sp-well-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.075);
-  --sp-hairline: rgba(15, 23, 42, 0.09);
-  --sp-hairline-strong: rgba(15, 23, 42, 0.155);
+  --sp-search-bg: #ffffff;
+  --sp-search-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --sp-control-bg: rgba(255, 255, 255, 0.88);
+  --sp-thumb-bg: #ffffff;
+  --sp-tab-active-bg: #ffffff;
+  --sp-selected-bg: #ffffff;
+  --sp-hairline: rgba(15, 23, 42, 0.085);
+  --sp-hairline-strong: rgba(15, 23, 42, 0.15);
   --sp-specular: rgba(255, 255, 255, 0.96);
   --sp-specular-soft: rgba(255, 255, 255, 0.78);
-  --sp-sheen: linear-gradient(176deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 245, 255, 0.56) 100%);
-  --sp-row-active-bg: linear-gradient(
-    90deg,
-    rgba(37, 99, 235, 0.09) 0%,
-    rgba(255, 255, 255, 0.94) 36%,
-    rgba(255, 255, 255, 0.88) 100%
+  --sp-sheen: linear-gradient(176deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.54) 100%);
+  --sp-zenith-wash: radial-gradient(
+    64% 180px at 50% 0%,
+    rgba(37, 99, 235, 0.042),
+    rgba(124, 58, 237, 0.015) 48%,
+    transparent 74%
   );
-  --sp-zenith-wash: radial-gradient(62% 180px at 50% 0%, rgba(37, 99, 235, 0.045), transparent 74%);
   --sp-bar: linear-gradient(180deg, #2563eb 0%, #4f46e5 100%);
-  --sp-bar-glow: 0 0 8px rgba(37, 99, 235, 0.34);
+  --sp-bar-glow: 0 0 7px rgba(37, 99, 235, 0.34);
+
+  /* Prism spectrum & edge refraction (Light) */
+  --sp-spectrum:
+    rgba(14, 165, 233, 0.88), rgba(37, 99, 235, 0.86) 26%, rgba(124, 58, 237, 0.78) 54%,
+    rgba(225, 29, 72, 0.66) 78%, rgba(217, 119, 6, 0.58) 92%, transparent;
   --sp-top-refraction: linear-gradient(
     90deg,
-    transparent 6%,
-    rgba(2, 132, 199, 0.52) 22%,
-    rgba(37, 99, 235, 0.62) 44%,
-    rgba(124, 58, 237, 0.54) 66%,
-    rgba(219, 39, 119, 0.4) 82%,
-    rgba(217, 119, 6, 0.34) 91%,
-    transparent 97%
+    transparent 10%,
+    rgba(37, 99, 235, 0.56) 28%,
+    rgba(124, 58, 237, 0.52) 52%,
+    rgba(225, 29, 72, 0.42) 74%,
+    rgba(217, 119, 6, 0.36) 88%,
+    transparent 95%
   );
+  --sp-tab-underline: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 99, 235, 0.88) 28%,
+    rgba(124, 58, 237, 0.8) 72%,
+    transparent
+  );
+  --sp-rim-opacity: 0.78;
+
+  /* Elevation & ambient occlusion shadows (Light) */
   --sp-card-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.045), 0 10px 28px -14px rgba(30, 58, 138, 0.12),
+    0 1px 2px rgba(15, 23, 42, 0.045), 0 10px 28px -14px rgba(30, 58, 138, 0.11),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --sp-section-shadow:
     0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 22px -12px rgba(30, 58, 138, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --sp-selected-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(15, 23, 42, 0.068),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --sp-pill-shadow:
     0 1px 3px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(15, 23, 42, 0.065),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --sp-overlay-bg: rgba(255, 255, 255, 0.93);
+  --sp-overlay-sheen:
+    radial-gradient(110% 72px at 50% 0%, rgba(255, 255, 255, 0.98), transparent 72%),
+    linear-gradient(176deg, rgba(255, 255, 255, 0.9) 0%, rgba(235, 243, 255, 0.42) 100%);
+  --sp-overlay-border: rgba(15, 23, 42, 0.11);
   --sp-overlay-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.06), 0 22px 48px -12px rgba(30, 58, 138, 0.18),
+    0 1px 3px rgba(15, 23, 42, 0.06), 0 20px 46px -12px rgba(30, 58, 138, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  --sp-composer-bg: rgba(255, 255, 255, 0.88);
+  --sp-scrim: rgba(15, 23, 42, 0.28);
+
+  /* Composer & bubbles (Light) */
+  --sp-composer-bg: rgba(255, 255, 255, 0.9);
   --sp-composer-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.085), inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    -18px 8px 34px -14px rgba(2, 132, 199, 0.16), 18px 8px 34px -14px rgba(124, 58, 237, 0.15),
-    0 16px 38px -14px rgba(30, 58, 138, 0.16);
+    0 16px 38px -14px rgba(30, 58, 138, 0.15);
   --sp-composer-focus-shadow:
-    0 0 0 1px rgba(37, 99, 235, 0.44), 0 0 0 4px rgba(37, 99, 235, 0.1),
-    -24px 8px 42px -12px rgba(2, 132, 199, 0.24), 24px 8px 42px -12px rgba(124, 58, 237, 0.22),
-    0 18px 42px -14px rgba(30, 58, 138, 0.22);
-  --sp-user-bubble-bg: linear-gradient(176deg, #f3f7fe 0%, #eaf1fc 100%);
+    0 0 0 1px rgba(37, 99, 235, 0.44), 0 0 0 4px rgba(37, 99, 235, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 18px 42px -14px rgba(30, 58, 138, 0.2);
+  --sp-composer-bloom:
+    radial-gradient(46% 85% at 30% 60%, rgba(14, 165, 233, 0.16), transparent 72%),
+    radial-gradient(48% 92% at 52% 58%, rgba(37, 99, 235, 0.14), transparent 72%),
+    radial-gradient(44% 82% at 74% 62%, rgba(124, 58, 237, 0.13), transparent 74%);
+  --sp-user-bubble-bg: linear-gradient(176deg, #f3f7fe 0%, #ebf2fc 100%);
   --sp-user-bubble-border: rgba(37, 99, 235, 0.14);
   --sp-user-bubble-shadow:
-    0 2px 10px -4px rgba(30, 58, 138, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 2px 10px -4px rgba(30, 58, 138, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.94);
 
-  /* Horizon Aurora + Halftone Stardust + Flanking Prismatic Light Streaks (Light) */
+  /* Atmospheric Horizon Aurora + 2-Depth Halftone Stardust (Light — zero vertical stripes) */
   --sp-aurora-blend: normal;
   --sp-aurora-opacity: 0.72;
+  --sp-aurora-height: 210px;
+  --sp-horizon-rim: linear-gradient(
+    90deg,
+    transparent 5%,
+    rgba(14, 165, 233, 0.56) 24%,
+    rgba(37, 99, 235, 0.62) 50%,
+    rgba(124, 58, 237, 0.48) 76%,
+    transparent 95%
+  );
   --sp-horizon-aurora:
     radial-gradient(
-      48% 88% at 28% 106%,
-      rgba(2, 132, 199, 0.18),
-      rgba(37, 99, 235, 0.07) 48%,
+      52% 96% at 24% 108%,
+      rgba(14, 165, 233, 0.22) 0%,
+      rgba(37, 99, 235, 0.08) 46%,
       transparent 74%
     ),
     radial-gradient(
-      44% 96% at 52% 105%,
-      rgba(37, 99, 235, 0.16),
-      rgba(124, 58, 237, 0.07) 46%,
+      48% 102% at 50% 106%,
+      rgba(37, 99, 235, 0.18) 0%,
+      rgba(124, 58, 237, 0.07) 44%,
       transparent 74%
     ),
     radial-gradient(
-      44% 86% at 74% 106%,
-      rgba(124, 58, 237, 0.14),
-      rgba(219, 39, 119, 0.05) 50%,
+      46% 90% at 76% 107%,
+      rgba(124, 58, 237, 0.13) 0%,
+      rgba(56, 189, 248, 0.04) 48%,
       transparent 74%
     ),
-    radial-gradient(36% 70% at 88% 108%, rgba(217, 119, 6, 0.11), transparent 72%);
-  --sp-prism-streaks-left:
-    radial-gradient(12px 92px at 4.5% 100%, rgba(2, 132, 199, 0.22), transparent 72%),
-    radial-gradient(
-      3px 88px at 4.5% 100%,
-      rgba(14, 165, 233, 0.54),
-      rgba(2, 132, 199, 0.14) 55%,
-      transparent 100%
-    ),
-    radial-gradient(14px 124px at 8.5% 100%, rgba(37, 99, 235, 0.22), transparent 72%),
-    radial-gradient(
-      3px 118px at 8.5% 100%,
-      rgba(37, 99, 235, 0.56),
-      rgba(37, 99, 235, 0.14) 55%,
-      transparent 100%
-    ),
-    radial-gradient(12px 86px at 12.6% 100%, rgba(124, 58, 237, 0.18), transparent 72%),
-    radial-gradient(
-      2.5px 80px at 12.6% 100%,
-      rgba(124, 58, 237, 0.48),
-      rgba(124, 58, 237, 0.1) 54%,
-      transparent 100%
-    ),
-    radial-gradient(9px 62px at 16.5% 100%, rgba(14, 165, 233, 0.14), transparent 72%),
-    radial-gradient(2px 56px at 16.5% 100%, rgba(14, 165, 233, 0.36), transparent 100%);
-  --sp-prism-streaks-right:
-    radial-gradient(9px 64px at 83.5% 100%, rgba(37, 99, 235, 0.14), transparent 72%),
-    radial-gradient(2px 58px at 83.5% 100%, rgba(37, 99, 235, 0.36), transparent 100%),
-    radial-gradient(14px 116px at 87.4% 100%, rgba(124, 58, 237, 0.2), transparent 72%),
-    radial-gradient(
-      3px 110px at 87.4% 100%,
-      rgba(124, 58, 237, 0.5),
-      rgba(124, 58, 237, 0.12) 55%,
-      transparent 100%
-    ),
-    radial-gradient(12px 92px at 91.5% 100%, rgba(219, 39, 119, 0.17), transparent 72%),
-    radial-gradient(
-      2.5px 86px at 91.5% 100%,
-      rgba(219, 39, 119, 0.44),
-      rgba(219, 39, 119, 0.1) 54%,
-      transparent 100%
-    ),
-    radial-gradient(12px 76px at 95.5% 100%, rgba(217, 119, 6, 0.16), transparent 72%),
-    radial-gradient(
-      3px 70px at 95.5% 100%,
-      rgba(217, 119, 6, 0.42),
-      rgba(217, 119, 6, 0.1) 54%,
-      transparent 100%
-    );
-  --sp-composer-flank-left:
-    radial-gradient(10px 76px at 22% 56%, rgba(2, 132, 199, 0.24), transparent 72%),
-    radial-gradient(
-      2.5px 72px at 22% 56%,
-      rgba(2, 132, 199, 0.62),
-      rgba(2, 132, 199, 0.14) 54%,
-      transparent 100%
-    ),
-    radial-gradient(12px 96px at 52% 50%, rgba(37, 99, 235, 0.24), transparent 72%),
-    radial-gradient(
-      2.5px 92px at 52% 50%,
-      rgba(37, 99, 235, 0.68),
-      rgba(37, 99, 235, 0.16) 54%,
-      transparent 100%
-    ),
-    radial-gradient(10px 68px at 78% 58%, rgba(124, 58, 237, 0.18), transparent 72%),
-    radial-gradient(2px 64px at 78% 58%, rgba(124, 58, 237, 0.56), transparent 100%);
-  --sp-composer-flank-right:
-    radial-gradient(10px 68px at 22% 58%, rgba(124, 58, 237, 0.18), transparent 72%),
-    radial-gradient(2px 64px at 22% 58%, rgba(124, 58, 237, 0.56), transparent 100%),
-    radial-gradient(12px 96px at 48% 50%, rgba(219, 39, 119, 0.2), transparent 72%),
-    radial-gradient(
-      2.5px 92px at 48% 50%,
-      rgba(219, 39, 119, 0.54),
-      rgba(219, 39, 119, 0.14) 54%,
-      transparent 100%
-    ),
-    radial-gradient(10px 76px at 78% 56%, rgba(217, 119, 6, 0.18), transparent 72%),
-    radial-gradient(
-      2.5px 72px at 78% 56%,
-      rgba(217, 119, 6, 0.5),
-      rgba(217, 119, 6, 0.12) 54%,
-      transparent 100%
-    );
-  --sp-stardust-dot: rgba(37, 99, 235, 0.42);
-  --sp-stardust-opacity: 0.24;
+    radial-gradient(36% 68% at 90% 112%, rgba(217, 119, 6, 0.038), transparent 72%);
+  --sp-stardust-dot: rgba(37, 99, 235, 0.4);
+  --sp-stardust-hot: rgba(29, 78, 216, 0.6);
+  --sp-stardust-opacity: 0.22;
 
-  --sp-kbd-bg: linear-gradient(180deg, #ffffff 0%, #ebf1f9 100%);
-  --sp-kbd-border: rgba(15, 23, 42, 0.14);
-  --sp-kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1.5px 0 rgba(15, 23, 42, 0.14);
+  /* Markdown, Tables, Keycaps & Scrollbars (Light) */
+  --sp-table-head-bg: #eef3fa;
+  --sp-table-stripe-bg: rgba(15, 23, 42, 0.016);
+  --sp-code-well-bg: #eff4fb;
   --sp-code-fg: #1d4ed8;
   --sp-code-bg: rgba(37, 99, 235, 0.085);
   --sp-code-border: rgba(37, 99, 235, 0.2);
-  --sp-scroll-thumb: rgba(15, 23, 42, 0.14);
-  --sp-scroll-thumb-hover: rgba(15, 23, 42, 0.28);
+  --sp-quote-bg: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.065) 0%,
+    rgba(37, 99, 235, 0.02) 64%,
+    transparent 96%
+  );
+  --sp-kbd-fg: #1e293b;
+  --sp-kbd-bg: linear-gradient(180deg, #ffffff 0%, #ebf1f9 100%);
+  --sp-kbd-border: rgba(15, 23, 42, 0.14);
+  --sp-kbd-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1.5px 0 rgba(15, 23, 42, 0.14),
+    0 2px 5px rgba(30, 58, 138, 0.08);
+  --sp-scroll-thumb: rgba(15, 23, 42, 0.15);
+  --sp-scroll-thumb-hover: rgba(15, 23, 42, 0.3);
   --sp-selection-bg: rgba(37, 99, 235, 0.18);
   --sp-selection-fg: inherit;
 }
 
 /* ----------------------------------------------------------------------------
-   2. Dark Mode — Smoked Obsidian (Deep Optical Glass & Cobalt-Iris Refraction)
+   2. Dark Mode — Smoked Obsidian (Neutral Graphite-Obsidian Optical Glass)
    ---------------------------------------------------------------------------- */
 .dark {
-  /* Seamless Terminal Canvas Harmonization (Smoked Obsidian — eliminates #282c34 grey slab) */
-  --orca-terminal-background: #0e1017;
-  --orca-terminal-foreground: #e8ecf6;
+  /* Full 22-slot Terminal Palette (Smoked Obsidian — cohesive with Antigravity/Claude/Codex TUIs) */
+  --orca-terminal-background: #0d0e13;
+  --orca-terminal-foreground: #eef0f6;
   --orca-terminal-cursor: #669df6;
+  --orca-terminal-cursor-accent: #0d0e13;
   --orca-terminal-selection-background: rgba(102, 157, 246, 0.28);
+  --orca-terminal-selection-inactive-background: rgba(102, 157, 246, 0.14);
+  --orca-terminal-selection-foreground: #f8fafc;
+  --orca-terminal-black: #43495e;
+  --orca-terminal-red: #e55c54;
+  --orca-terminal-green: #54b987;
+  --orca-terminal-yellow: #f2b84b;
+  --orca-terminal-blue: #669df6;
+  --orca-terminal-magenta: #a58af8;
+  --orca-terminal-cyan: #58c4f6;
+  --orca-terminal-white: #cfd4e2;
+  --orca-terminal-bright-black: #737b93;
+  --orca-terminal-bright-red: #f47b73;
+  --orca-terminal-bright-green: #75d4a4;
+  --orca-terminal-bright-yellow: #f9d276;
+  --orca-terminal-bright-blue: #8ab4f8;
+  --orca-terminal-bright-magenta: #c4b5fd;
+  --orca-terminal-bright-cyan: #82d8ff;
+  --orca-terminal-bright-white: #f5f7fc;
 
-  /* Calibrated 5-step Smoked Obsidian ramp — eliminates muddy #2a2a2a sidebar */
-  --shell-frame: #07080c;
-  --worktree-sidebar: #090b10;
-  --worktree-sidebar-foreground: #e8ecf6;
+  /* True Neutral 5-Step Smoked Obsidian Cavity Ramp */
+  --shell-frame: #07080b;
+  --worktree-sidebar: #09090d;
+  --worktree-sidebar-foreground: #e8ebf3;
   --worktree-sidebar-accent: rgba(255, 255, 255, 0.072);
-  --worktree-sidebar-accent-foreground: #f6f8fd;
-  --worktree-sidebar-border: rgba(216, 228, 255, 0.078);
-  --worktree-sidebar-section-divider: rgba(216, 228, 255, 0.105);
+  --worktree-sidebar-accent-foreground: #f5f7fc;
+  --worktree-sidebar-border: rgba(218, 228, 255, 0.068);
+  --worktree-sidebar-section-divider: rgba(218, 228, 255, 0.095);
   --worktree-sidebar-ring: #669df6;
 
-  --sidebar: #0b0d13;
-  --sidebar-foreground: #e8ecf6;
+  --sidebar: #0b0c10;
+  --sidebar-foreground: #e8ebf3;
   --sidebar-primary: #669df6;
-  --sidebar-primary-foreground: #081120;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgba(255, 255, 255, 0.072);
-  --sidebar-accent-foreground: #f6f8fd;
-  --sidebar-border: rgba(216, 228, 255, 0.078);
+  --sidebar-accent-foreground: #f5f7fc;
+  --sidebar-border: rgba(218, 228, 255, 0.068);
   --sidebar-ring: #669df6;
 
-  --background: #0e1017;
-  --editor-surface: #0b0d13;
-  --foreground: #f1f3f9;
-  --card: #131620;
-  --card-foreground: #f1f3f9;
-  --popover: #151925;
-  --popover-foreground: #f1f3f9;
-  --floating-surface: rgba(14, 17, 26, 0.9);
-  --dialog-surface: rgba(16, 19, 29, 0.95);
-  --panel-surface: rgba(17, 20, 30, 0.95);
-  --floating-border-default: rgba(216, 228, 255, 0.13);
-  --panel-border-default: rgba(216, 228, 255, 0.15);
-  --menu-border-default: rgba(216, 228, 255, 0.11);
-  --menu-separator-default: rgba(216, 228, 255, 0.082);
+  --background: #0d0e13;
+  --editor-surface: #0a0b0f;
+  --foreground: #f2f3f7;
+  --card: #14151c;
+  --card-foreground: #f2f3f7;
+  --popover: #161820;
+  --popover-foreground: #f2f3f7;
+  --floating-surface: rgba(13, 15, 21, 0.93);
+  --dialog-surface: rgba(13, 15, 21, 0.95);
+  --panel-surface: rgba(15, 17, 24, 0.95);
+  --floating-border-default: rgba(214, 226, 255, 0.125);
+  --panel-border-default: rgba(214, 226, 255, 0.14);
+  --menu-border-default: rgba(214, 226, 255, 0.105);
+  --menu-separator-default: rgba(218, 228, 255, 0.075);
 
   --primary: #669df6;
-  --primary-foreground: #081120;
-  --secondary: #181c28;
-  --secondary-foreground: #e8ecf6;
-  --muted: #151923;
-  --muted-foreground: #8f97ad;
-  --accent: #1d2231;
-  --accent-foreground: #f6f8fd;
-  --border: rgba(216, 228, 255, 0.082);
-  --input: rgba(216, 228, 255, 0.12);
+  --primary-foreground: #ffffff;
+  --secondary: #181a23;
+  --secondary-foreground: #e8ebf3;
+  --muted: #151720;
+  --muted-foreground: #8b90a0;
+  --accent: #1e212d;
+  --accent-foreground: #f5f7fc;
+  --border: rgba(218, 228, 255, 0.068);
+  --input: rgba(218, 228, 255, 0.11);
   --ring: #669df6;
   --callout-note: #7ab0ff;
 
   /* Refined tab bar & divider contrast */
-  --tab-contrast-mix: 10%;
-  --tab-strip-divider: rgba(216, 228, 255, 0.088);
-  --strip-border: rgba(216, 228, 255, 0.075);
-  --split-divider: rgba(216, 228, 255, 0.13);
+  --tab-contrast-mix: 9%;
+  --tab-strip-divider: rgba(218, 228, 255, 0.085);
+  --strip-border: rgba(218, 228, 255, 0.068);
+  --split-divider: rgba(218, 228, 255, 0.12);
   --split-divider-hover: #669df6;
-  --orca-terminal-divider-color: rgba(216, 228, 255, 0.12);
+  --orca-terminal-divider-color: rgba(218, 228, 255, 0.11);
   --orca-terminal-divider-color-strong: #669df6;
 
   /* Chat surfaces */
   --chat-canvas-mix: 0%;
-  --chat-user-mix: 8%;
-  --chat-user-border-mix: 11%;
-  --chat-code-mix: 4%;
-  --chat-inline-code-mix: 8%;
+  --chat-user-mix: 7%;
+  --chat-user-border-mix: 10%;
+  --chat-code-mix: 3.5%;
+  --chat-inline-code-mix: 7%;
   --chat-inline-code-border-mix: 0%;
-  --chat-composer-mix: 6%;
-  --chat-composer-border-mix: 11%;
+  --chat-composer-mix: 5%;
+  --chat-composer-border-mix: 10%;
 
-  /* Semantic diffs — quiet emerald & coral rails */
+  /* Calibrated semantic diffs */
   --diff-added: #54b987;
-  --diff-removed: #e56b65;
+  --diff-removed: #e55c54;
   --git-decoration-added: #54b987;
   --git-decoration-modified: #8ab4f8;
-  --git-decoration-deleted: #e56b65;
+  --git-decoration-deleted: #e55c54;
   --git-decoration-renamed: #58c4f6;
   --git-decoration-untracked: #6fd1a0;
 
-  /* Optical glass tokens (Dark) */
-  --sp-rail-bg: #07080c;
-  --sp-rail-active-bg: rgba(102, 157, 246, 0.14);
-  --sp-rail-active-border: rgba(138, 180, 248, 0.24);
-  --sp-rail-active-fg: #eef4ff;
-  --sp-well-bg: rgba(5, 6, 10, 0.62);
+  /* Optical obsidian tokens (Dark) */
+  --sp-rail-bg: #07080b;
+  --sp-rail-active-bg: rgba(255, 255, 255, 0.082);
+  --sp-rail-active-border: rgba(218, 228, 255, 0.11);
+  --sp-rail-active-fg: #f5f7fc;
+  --sp-well-bg: rgba(6, 7, 10, 0.68);
   --sp-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.56);
-  --sp-hairline: rgba(216, 228, 255, 0.082);
-  --sp-hairline-strong: rgba(216, 228, 255, 0.155);
-  --sp-specular: rgba(255, 255, 255, 0.11);
-  --sp-specular-soft: rgba(255, 255, 255, 0.06);
+  --sp-search-bg: #08090d;
+  --sp-search-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.56);
+  --sp-control-bg: rgba(20, 21, 28, 0.86);
+  --sp-thumb-bg: rgba(255, 255, 255, 0.088);
+  --sp-tab-active-bg: #151720;
+  --sp-selected-bg: rgba(255, 255, 255, 0.072);
+  --sp-hairline: rgba(218, 228, 255, 0.068);
+  --sp-hairline-strong: rgba(218, 228, 255, 0.135);
+  --sp-specular: rgba(255, 255, 255, 0.105);
+  --sp-specular-soft: rgba(255, 255, 255, 0.055);
   --sp-sheen: linear-gradient(
-    174deg,
-    rgba(255, 255, 255, 0.052) 0%,
-    rgba(138, 180, 248, 0.02) 38%,
-    rgba(6, 7, 12, 0.22) 100%
-  );
-  --sp-row-active-bg: linear-gradient(
-    90deg,
-    rgba(102, 157, 246, 0.12) 0%,
-    rgba(255, 255, 255, 0.065) 42%,
-    rgba(255, 255, 255, 0.032) 100%
+    172deg,
+    rgba(255, 255, 255, 0.046) 0%,
+    rgba(154, 186, 248, 0.015) 38%,
+    rgba(6, 7, 11, 0.2) 100%
   );
   --sp-zenith-wash: radial-gradient(
-    60% 190px at 50% 0%,
-    rgba(102, 157, 246, 0.055),
-    rgba(155, 114, 203, 0.02) 48%,
+    62% 180px at 50% 0%,
+    rgba(102, 157, 246, 0.048),
+    rgba(155, 114, 203, 0.018) 48%,
     transparent 74%
   );
   --sp-bar: linear-gradient(180deg, #5cc6fc 0%, #3186ff 100%);
-  --sp-bar-glow: 0 0 10px rgba(92, 198, 252, 0.55);
+  --sp-bar-glow: 0 0 9px rgba(92, 198, 252, 0.54);
+
+  /* Prism spectrum & edge refraction (Dark) */
+  --sp-spectrum:
+    rgba(255, 255, 255, 0.96), rgba(66, 133, 244, 0.92) 24%, rgba(155, 114, 203, 0.84) 50%,
+    rgba(234, 67, 53, 0.72) 75%, rgba(251, 188, 4, 0.62) 92%, transparent;
   --sp-top-refraction: linear-gradient(
     90deg,
-    transparent 6%,
-    rgba(56, 198, 246, 0.66) 22%,
-    rgba(102, 157, 246, 0.82) 44%,
-    rgba(155, 114, 203, 0.72) 66%,
-    rgba(238, 112, 134, 0.56) 82%,
-    rgba(246, 190, 92, 0.46) 91%,
-    transparent 97%
+    transparent 10%,
+    rgba(66, 133, 244, 0.62) 26%,
+    rgba(155, 114, 203, 0.58) 50%,
+    rgba(234, 67, 53, 0.46) 74%,
+    rgba(251, 188, 4, 0.38) 88%,
+    transparent 95%
   );
-  --sp-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085), 0 18px 46px -18px rgba(0, 0, 0, 0.72);
+  --sp-tab-underline: linear-gradient(
+    90deg,
+    transparent,
+    rgba(102, 157, 246, 0.9) 28%,
+    rgba(155, 114, 203, 0.84) 72%,
+    transparent
+  );
+  --sp-rim-opacity: 0.92;
+
+  /* Elevation & optical glass shadows (Dark) */
+  --sp-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.088), 0 18px 46px -18px rgba(0, 0, 0, 0.76);
   --sp-section-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.065), 0 12px 32px -16px rgba(0, 0, 0, 0.62);
-  --sp-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.115), 0 2px 10px -3px rgba(0, 0, 0, 0.54);
+    inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 10px 28px -14px rgba(0, 0, 0, 0.64);
+  --sp-selected-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px rgba(218, 228, 255, 0.075),
+    0 2px 10px -4px rgba(0, 0, 0, 0.52);
+  --sp-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.105), 0 2px 10px -3px rgba(0, 0, 0, 0.54);
+  --sp-overlay-bg: rgba(13, 15, 21, 0.93);
+  --sp-overlay-sheen:
+    radial-gradient(120% 72px at 50% 0%, rgba(164, 196, 255, 0.068), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.024) 0%, transparent 40%);
+  --sp-overlay-border: rgba(214, 226, 255, 0.125);
   --sp-overlay-shadow:
     inset 0 1px 0 rgba(232, 240, 255, 0.14), 0 24px 56px -14px rgba(0, 0, 0, 0.84);
-  --sp-composer-bg: rgba(18, 21, 31, 0.86);
+  --sp-scrim: rgba(5, 6, 10, 0.72);
+
+  /* Composer & bubbles (Dark) */
+  --sp-composer-bg: rgba(20, 21, 28, 0.88);
   --sp-composer-shadow:
-    0 0 0 1px rgba(216, 228, 255, 0.105), inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    -20px 10px 44px -14px rgba(56, 198, 246, 0.22), 20px 10px 44px -14px rgba(155, 114, 203, 0.22),
-    0 22px 48px -16px rgba(0, 0, 0, 0.78);
+    0 0 0 1px rgba(218, 228, 255, 0.092), inset 0 1px 0 rgba(255, 255, 255, 0.115),
+    0 22px 50px -14px rgba(0, 0, 0, 0.78);
   --sp-composer-focus-shadow:
-    0 0 0 1px rgba(102, 157, 246, 0.5), -26px 10px 52px -12px rgba(56, 198, 246, 0.34),
-    26px 10px 52px -12px rgba(168, 118, 226, 0.32), 0 0 32px -6px rgba(102, 157, 246, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 52px -14px rgba(0, 0, 0, 0.84);
+    0 0 0 1px rgba(102, 157, 246, 0.48), 0 0 28px -8px rgba(102, 157, 246, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 24px 54px -14px rgba(0, 0, 0, 0.84);
+  --sp-composer-bloom:
+    radial-gradient(48% 88% at 28% 58%, rgba(56, 198, 246, 0.24), transparent 72%),
+    radial-gradient(48% 94% at 50% 56%, rgba(66, 133, 244, 0.22), transparent 72%),
+    radial-gradient(46% 86% at 74% 60%, rgba(155, 114, 203, 0.22), transparent 74%),
+    radial-gradient(36% 70% at 86% 64%, rgba(234, 168, 86, 0.12), transparent 74%);
   --sp-user-bubble-bg: linear-gradient(
     176deg,
-    rgba(30, 36, 54, 0.88) 0%,
-    rgba(20, 24, 37, 0.94) 100%
+    rgba(28, 31, 43, 0.88) 0%,
+    rgba(20, 22, 31, 0.94) 100%
   );
-  --sp-user-bubble-border: rgba(176, 204, 255, 0.13);
+  --sp-user-bubble-border: rgba(218, 228, 255, 0.09);
   --sp-user-bubble-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 6px 20px -10px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.095), 0 6px 18px -10px rgba(0, 0, 0, 0.56);
 
-  /* Horizon Aurora + Halftone Stardust + Flanking Prismatic Light Streaks (Dark) */
+  /* Atmospheric Horizon Aurora + 2-Depth Halftone Stardust (Dark — zero vertical stripes) */
   --sp-aurora-blend: screen;
-  --sp-aurora-opacity: 0.84;
+  --sp-aurora-opacity: 0.76;
+  --sp-aurora-height: 248px;
+  --sp-horizon-rim: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(86, 204, 216, 0.6) 24%,
+    rgba(102, 157, 246, 0.7) 48%,
+    rgba(155, 114, 203, 0.58) 72%,
+    rgba(234, 168, 86, 0.38) 88%,
+    transparent 96%
+  );
   --sp-horizon-aurora:
     radial-gradient(
-      50% 92% at 26% 108%,
-      rgba(56, 198, 246, 0.28),
+      52% 94% at 26% 108%,
+      rgba(56, 198, 246, 0.26) 0%,
       rgba(66, 133, 244, 0.1) 46%,
       transparent 74%
     ),
     radial-gradient(
-      46% 102% at 51% 106%,
-      rgba(66, 133, 244, 0.26),
-      rgba(155, 114, 203, 0.11) 44%,
+      46% 102% at 50% 106%,
+      rgba(66, 133, 244, 0.25) 0%,
+      rgba(155, 114, 203, 0.1) 44%,
       transparent 74%
     ),
     radial-gradient(
-      44% 92% at 74% 107%,
-      rgba(155, 114, 203, 0.26),
-      rgba(234, 107, 136, 0.08) 48%,
+      44% 92% at 72% 107%,
+      rgba(155, 114, 203, 0.24) 0%,
+      rgba(234, 107, 136, 0.075) 48%,
       transparent 74%
     ),
-    radial-gradient(36% 74% at 88% 110%, rgba(242, 176, 86, 0.16), transparent 72%);
-  --sp-prism-streaks-left:
-    radial-gradient(14px 104px at 4.5% 100%, rgba(56, 198, 246, 0.26), transparent 72%),
-    radial-gradient(
-      3px 96px at 4.5% 100%,
-      rgba(112, 232, 255, 0.78),
-      rgba(56, 198, 246, 0.22) 54%,
-      transparent 100%
-    ),
-    radial-gradient(16px 138px at 8.5% 100%, rgba(66, 133, 244, 0.28), transparent 72%),
-    radial-gradient(
-      3px 130px at 8.5% 100%,
-      rgba(116, 174, 255, 0.84),
-      rgba(66, 133, 244, 0.24) 54%,
-      transparent 100%
-    ),
-    radial-gradient(13px 96px at 12.6% 100%, rgba(155, 114, 203, 0.24), transparent 72%),
-    radial-gradient(
-      2.5px 88px at 12.6% 100%,
-      rgba(178, 136, 244, 0.72),
-      rgba(155, 114, 203, 0.18) 54%,
-      transparent 100%
-    ),
-    radial-gradient(10px 68px at 16.5% 100%, rgba(88, 224, 214, 0.18), transparent 72%),
-    radial-gradient(2px 62px at 16.5% 100%, rgba(128, 242, 232, 0.56), transparent 100%);
-  --sp-prism-streaks-right:
-    radial-gradient(10px 70px at 83.5% 100%, rgba(102, 157, 246, 0.18), transparent 72%),
-    radial-gradient(2px 64px at 83.5% 100%, rgba(136, 184, 255, 0.56), transparent 100%),
-    radial-gradient(16px 130px at 87.4% 100%, rgba(155, 114, 203, 0.26), transparent 72%),
-    radial-gradient(
-      3px 122px at 87.4% 100%,
-      rgba(188, 138, 248, 0.8),
-      rgba(155, 114, 203, 0.22) 54%,
-      transparent 100%
-    ),
-    radial-gradient(14px 100px at 91.5% 100%, rgba(234, 107, 136, 0.24), transparent 72%),
-    radial-gradient(
-      2.5px 92px at 91.5% 100%,
-      rgba(248, 134, 160, 0.74),
-      rgba(234, 107, 136, 0.2) 54%,
-      transparent 100%
-    ),
-    radial-gradient(14px 82px at 95.5% 100%, rgba(242, 176, 86, 0.22), transparent 72%),
-    radial-gradient(
-      3px 76px at 95.5% 100%,
-      rgba(254, 208, 118, 0.72),
-      rgba(242, 176, 86, 0.18) 54%,
-      transparent 100%
-    );
-  --sp-composer-flank-left:
-    radial-gradient(12px 84px at 22% 56%, rgba(56, 198, 246, 0.28), transparent 72%),
-    radial-gradient(
-      3px 78px at 22% 56%,
-      rgba(112, 232, 255, 0.86),
-      rgba(56, 198, 246, 0.22) 54%,
-      transparent 100%
-    ),
-    radial-gradient(14px 108px at 52% 50%, rgba(66, 133, 244, 0.3), transparent 72%),
-    radial-gradient(
-      3px 102px at 52% 50%,
-      rgba(116, 174, 255, 0.9),
-      rgba(66, 133, 244, 0.24) 54%,
-      transparent 100%
-    ),
-    radial-gradient(11px 76px at 78% 58%, rgba(155, 114, 203, 0.24), transparent 72%),
-    radial-gradient(2.5px 72px at 78% 58%, rgba(182, 138, 246, 0.76), transparent 100%);
-  --sp-composer-flank-right:
-    radial-gradient(11px 76px at 22% 58%, rgba(155, 114, 203, 0.24), transparent 72%),
-    radial-gradient(2.5px 72px at 22% 58%, rgba(182, 138, 246, 0.76), transparent 100%),
-    radial-gradient(14px 108px at 48% 50%, rgba(234, 107, 136, 0.26), transparent 72%),
-    radial-gradient(
-      3px 102px at 48% 50%,
-      rgba(248, 134, 160, 0.82),
-      rgba(234, 107, 136, 0.22) 54%,
-      transparent 100%
-    ),
-    radial-gradient(12px 84px at 78% 56%, rgba(242, 176, 86, 0.24), transparent 72%),
-    radial-gradient(
-      3px 78px at 78% 56%,
-      rgba(254, 208, 118, 0.78),
-      rgba(242, 176, 86, 0.2) 54%,
-      transparent 100%
-    );
-  --sp-stardust-dot: rgba(158, 216, 255, 0.64);
-  --sp-stardust-opacity: 0.34;
+    radial-gradient(38% 74% at 86% 110%, rgba(234, 168, 86, 0.14), transparent 72%);
+  --sp-stardust-dot: rgba(154, 212, 255, 0.58);
+  --sp-stardust-hot: rgba(226, 244, 255, 0.82);
+  --sp-stardust-opacity: 0.3;
 
-  --sp-kbd-bg: linear-gradient(180deg, #252938 0%, #161924 100%);
-  --sp-kbd-border: rgba(216, 228, 255, 0.14);
-  --sp-kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 2px 0 rgba(5, 6, 10, 0.78);
+  /* Markdown, Tables, Keycaps & Scrollbars (Dark) */
+  --sp-table-head-bg: #13151d;
+  --sp-table-stripe-bg: rgba(255, 255, 255, 0.015);
+  --sp-code-well-bg: #0a0b0f;
   --sp-code-fg: #a9ccff;
   --sp-code-bg: rgba(102, 157, 246, 0.12);
-  --sp-code-border: rgba(102, 157, 246, 0.24);
-  --sp-scroll-thumb: rgba(216, 228, 255, 0.14);
-  --sp-scroll-thumb-hover: rgba(216, 228, 255, 0.28);
+  --sp-code-border: rgba(102, 157, 246, 0.22);
+  --sp-quote-bg: linear-gradient(
+    90deg,
+    rgba(102, 157, 246, 0.075) 0%,
+    rgba(102, 157, 246, 0.024) 64%,
+    transparent 96%
+  );
+  --sp-kbd-fg: #cbd5e1;
+  --sp-kbd-bg: linear-gradient(180deg, #252834 0%, #151720 100%);
+  --sp-kbd-border: rgba(218, 228, 255, 0.135);
+  --sp-kbd-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 2px 0 rgba(5, 6, 10, 0.78),
+    0 3px 6px rgba(0, 0, 0, 0.36);
+  --sp-scroll-thumb: rgba(242, 243, 247, 0.15);
+  --sp-scroll-thumb-hover: rgba(242, 243, 247, 0.3);
   --sp-selection-bg: rgba(102, 157, 246, 0.28);
   --sp-selection-fg: #f8fafc;
 }
@@ -557,7 +553,7 @@
 }
 
 /* ----------------------------------------------------------------------------
-   3. Architectural 3-Tier Shell (Deep Rail -> Sidebar Cavity -> Floating Card)
+   3. Architectural 3-Tier Shell (Deep Rail -> Sidebar Cavity -> Floating Island)
    ---------------------------------------------------------------------------- */
 .app-shell-frame[data-shell-card] {
   background-color: var(--shell-frame) !important;
@@ -580,7 +576,7 @@
   box-shadow: var(--sp-card-shadow);
 }
 
-/* Primary Left Activity Rail: deeper frame cavity + calm specular pill */
+/* Primary Left Activity Rail: deepest cavity + calm specular pill */
 nav.bg-worktree-sidebar {
   background-color: var(--sp-rail-bg) !important;
   border-right: 1px solid var(--sp-hairline);
@@ -619,16 +615,19 @@ nav.bg-worktree-sidebar button::before {
 }
 
 /* ----------------------------------------------------------------------------
-   4. Secondary Sidebar, Recessed Search Well & 2px Luminous Cobalt-Cyan Rail
+   4. Secondary Sidebar, Crisp Search Well & 2px Luminous Cobalt-Cyan Rail
    ---------------------------------------------------------------------------- */
 #workspace-list-region button[aria-label*='搜索'],
 #workspace-list-region button[aria-label*='Search' i],
+[data-settings-sidebar] input[type='search'],
+[data-settings-sidebar] input[placeholder*='搜索'],
+[data-settings-sidebar] input[placeholder*='Search' i],
 .bg-worktree-sidebar input[type='search'],
 .bg-worktree-sidebar input[placeholder*='搜索'],
 .bg-worktree-sidebar input[placeholder*='Search' i] {
-  background-color: var(--sp-well-bg) !important;
+  background-color: var(--sp-search-bg) !important;
   border: 1px solid var(--sp-hairline) !important;
-  box-shadow: var(--sp-well-shadow);
+  box-shadow: var(--sp-search-shadow);
   transition:
     border-color 140ms ease,
     background-color 140ms ease,
@@ -637,36 +636,45 @@ nav.bg-worktree-sidebar button::before {
 
 #workspace-list-region button[aria-label*='搜索']:hover,
 #workspace-list-region button[aria-label*='Search' i]:hover,
+[data-settings-sidebar] input[type='search']:focus,
+[data-settings-sidebar] input[placeholder*='搜索']:focus,
+[data-settings-sidebar] input[placeholder*='Search' i]:focus,
 .bg-worktree-sidebar input[type='search']:focus,
 .bg-worktree-sidebar input[placeholder*='搜索']:focus,
 .bg-worktree-sidebar input[placeholder*='Search' i]:focus {
-  border-color: color-mix(in srgb, var(--primary) 42%, var(--sp-hairline-strong)) !important;
+  border-color: color-mix(in srgb, var(--primary) 44%, var(--sp-hairline-strong)) !important;
+  box-shadow:
+    var(--sp-search-shadow),
+    0 0 0 2px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
-/* Secondary navigation & active rows: subtle cobalt-to-glass sweep + 2px glowing rail */
-#workspace-list-region [data-active='true'],
-#workspace-list-region [aria-current='page'],
-#workspace-list-region .bg-worktree-sidebar-accent:not([data-size^='icon']),
-[data-bot-sidebar-list] [data-active='true'],
-.bg-worktree-sidebar:not(nav) [data-active='true'],
-.bg-worktree-sidebar:not(nav) [aria-current='page'] {
+/* Secondary navigation & active rows: target the rounded card surface itself (never unrounded [role='option'] wrappers) */
+[data-worktree-card-surface='true'][data-worktree-card-active],
+#workspace-list-region [data-active='true']:not([role='option']),
+[data-bot-sidebar-list] [data-active='true']:not([role='option']),
+[data-settings-sidebar] [aria-current='page'],
+[data-settings-sidebar] .bg-worktree-sidebar-accent,
+.bg-worktree-sidebar:not(nav) [data-active='true']:not([role='option']),
+.bg-worktree-sidebar:not(nav) [aria-current='page']:not([role='option']) {
   position: relative;
-  background-image: var(--sp-row-active-bg) !important;
-  box-shadow: var(--sp-pill-shadow);
+  background-color: var(--sp-selected-bg) !important;
+  background-image: var(--sp-sheen) !important;
+  box-shadow: var(--sp-selected-shadow) !important;
 }
 
-#workspace-list-region [data-active='true']::before,
-#workspace-list-region [aria-current='page']::before,
-#workspace-list-region .bg-worktree-sidebar-accent:not([data-size^='icon'])::before,
-[data-bot-sidebar-list] [data-active='true']::before,
-.bg-worktree-sidebar:not(nav) [data-active='true']::before,
-.bg-worktree-sidebar:not(nav) [aria-current='page']::before {
+[data-worktree-card-surface='true'][data-worktree-card-active]::before,
+#workspace-list-region [data-active='true']:not([role='option'])::before,
+[data-bot-sidebar-list] [data-active='true']:not([role='option'])::before,
+[data-settings-sidebar] [aria-current='page']::before,
+[data-settings-sidebar] .bg-worktree-sidebar-accent::before,
+.bg-worktree-sidebar:not(nav) [data-active='true']:not([role='option'])::before,
+.bg-worktree-sidebar:not(nav) [aria-current='page']:not([role='option'])::before {
   content: '';
   position: absolute;
-  left: 2px;
-  top: 5px;
-  bottom: 5px;
-  width: 2.5px;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
   border-radius: 999px;
   background: var(--sp-bar);
   box-shadow: var(--sp-bar-glow);
@@ -683,112 +691,228 @@ nav.bg-worktree-sidebar button::before {
 }
 
 /* ----------------------------------------------------------------------------
-   5. Sleek Tab Strip, Specular Active Pill & Seamless Pane Header
+   5. Sleek Tab Strip, Specular Active Tab Pill & Seamless Pane Header
    ---------------------------------------------------------------------------- */
 [data-tab-group-strip-id] {
   border-bottom-color: var(--sp-hairline) !important;
 }
 
+/* Reserve ::before for subtle bottom cobalt-iris refraction, ::after for live cursor prism rim */
 [data-tab-group-strip-id] .bg-pill-active-bg {
   position: relative;
+  background-color: var(--sp-tab-active-bg) !important;
   background-image: var(--sp-sheen);
+  border: 1px solid var(--sp-hairline) !important;
   box-shadow: var(--sp-pill-shadow);
-  border: 1px solid var(--sp-hairline);
   transition:
     background-color 140ms var(--sp-ease-out),
     border-color 140ms ease,
     box-shadow 160ms var(--sp-ease-out);
 }
 
-[data-tab-group-strip-id] .bg-pill-active-bg::after {
+[data-tab-group-strip-id] .bg-pill-active-bg::before {
   content: '';
   position: absolute;
-  left: 14%;
-  right: 14%;
+  left: 16%;
+  right: 16%;
   bottom: 0;
   height: 1.5px;
   border-radius: 999px;
-  background: var(--sp-top-refraction);
-  opacity: 0.94;
+  background: var(--sp-tab-underline);
+  opacity: 0.88;
   pointer-events: none;
+  z-index: 2;
 }
 
 .pane-title-bar[data-pane-header],
 .pane-title-bar:not([data-chromeless]) {
-  background-color: color-mix(in srgb, var(--background) 94%, transparent);
+  background-color: color-mix(in srgb, var(--background) 92%, transparent);
   border-bottom: 1px solid var(--sp-hairline);
 }
 
 /* ----------------------------------------------------------------------------
-   6. Cosmic Horizon Aurora, Halftone Stardust & Flanking Prismatic Light Streaks
-      Applies cleanly to BOTH the main workspace (CLI agents / terminals /
-      markdown) AND Native Chat composer lanes with zero text obscuration.
+   6. Right Inspector Sidebar & Status Bar Continuity
+   ---------------------------------------------------------------------------- */
+[data-shell-card] [data-right-sidebar-open] > :first-child {
+  border-left: 1px solid var(--sp-hairline) !important;
+}
+
+[data-right-sidebar-panel-card] {
+  background-color: var(--sidebar) !important;
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
+}
+
+.right-sidebar-activity-strip {
+  border-bottom-color: var(--sp-hairline) !important;
+}
+
+/* Right sidebar top activity buttons: specular active state + cobalt micro-underline */
+[data-right-sidebar-open] [data-activity-item-id] {
+  transition:
+    color 130ms ease,
+    background-color 140ms var(--sp-ease-out),
+    box-shadow 160ms var(--sp-ease-out),
+    transform 110ms var(--sp-ease-spring);
+}
+
+[data-right-sidebar-open] [data-activity-item-id]:active {
+  transform: scale(0.94);
+}
+
+[data-right-sidebar-open] [data-activity-item-id][aria-current='page'] .bg-pill-active-bg,
+[data-right-sidebar-open] [data-activity-item-id][aria-current='page'].bg-pill-active-bg {
+  position: relative;
+  background-color: var(--sp-selected-bg) !important;
+  background-image: var(--sp-sheen);
+  border: 1px solid var(--sp-hairline) !important;
+  box-shadow: var(--sp-selected-shadow);
+}
+
+[data-right-sidebar-open] [data-activity-item-id][aria-current='page'] .bg-pill-active-bg::after,
+[data-right-sidebar-open] [data-activity-item-id][aria-current='page'].bg-pill-active-bg::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 1px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--sp-bar);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+/* Right File Explorer rows: ::before owns the optical backdrop pill, ::after owns the 2px glowing bar */
+[data-file-explorer-row]:not([data-selected='true']):hover::before {
+  background: color-mix(in srgb, var(--foreground) 4.5%, transparent);
+  border-radius: 6px;
+}
+
+[data-file-explorer-row][data-selected='true'],
+.dark [data-file-explorer-row][data-selected='true'] {
+  color: var(--foreground) !important;
+  font-weight: 500;
+}
+
+[data-file-explorer-row][data-selected='true']::before,
+.dark [data-file-explorer-row][data-selected='true']::before {
+  background-color: var(--sp-selected-bg) !important;
+  background-image: var(--sp-sheen) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--sp-selected-shadow) !important;
+}
+
+[data-file-explorer-row][data-selected='true']:hover::before,
+.dark [data-file-explorer-row][data-selected='true']:hover::before {
+  background-color: color-mix(in srgb, var(--sp-selected-bg) 92%, var(--foreground) 4%) !important;
+}
+
+[data-file-explorer-row][data-selected='true']:not([data-compact-path])::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--sp-bar);
+  box-shadow: var(--sp-bar-glow);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Bottom Status Bar: seamless obsidian/crystal chrome + crisp hairline + tabular numerals */
+[data-orca-status-bar] {
+  background-color: var(--shell-frame) !important;
+  border-top: 1px solid var(--sp-hairline);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-orca-status-bar] button {
+  transition:
+    background-color 130ms var(--sp-ease-out),
+    border-color 130ms ease,
+    color 120ms ease,
+    box-shadow 150ms ease;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Atmospheric Horizon Aurora & 2-Depth Halftone Stardust
+      Zero vertical laser stripes: wide 4-lobe organic horizon mist + 1.5px
+      floor refraction rim + cursor-driven horizontal parallax + 9px stardust.
    ---------------------------------------------------------------------------- */
 [data-terminal-workbench-container] {
   position: relative;
   overflow: hidden;
 }
 
-/* Layer 1: Bottom 4-lobe Horizon Aurora + Left/Right Flanking Prismatic Streaks + Bottom Rim */
+/* Layer 1: Overscanned 4-lobe Horizon Mist + 1.5px Soft Floor Refraction Rim */
 [data-terminal-workbench-container]::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -10%;
+  right: -10%;
   bottom: 0;
-  height: 230px;
+  height: var(--sp-aurora-height);
   pointer-events: none;
   z-index: 20;
   mix-blend-mode: var(--sp-aurora-blend);
   opacity: var(--sp-aurora-opacity);
   transform-origin: 50% 100%;
-  background-image:
-    var(--sp-top-refraction), var(--sp-prism-streaks-left), var(--sp-prism-streaks-right),
-    var(--sp-horizon-aurora);
+  translate: var(--sp-horizon-shift, 0%) 0;
+  transition: translate 260ms var(--sp-ease-out);
+  will-change: transform, translate;
+  background-image: var(--sp-horizon-rim), var(--sp-horizon-aurora);
   background-size:
     100% 1.5px,
-    100% 100%,
-    100% 100%,
     100% 100%;
   background-position:
     center bottom,
-    left bottom,
-    right bottom,
     center bottom;
   background-repeat: no-repeat;
-  animation: sp-aurora-breathe 15s ease-in-out infinite;
+  animation: sp-aurora-breathe 16s ease-in-out infinite;
 }
 
-/* Layer 2: Subtle Halftone Stardust Matrix rising inside the lower aurora mist */
+/* Layer 2: Overscanned 2-Depth Halftone Stardust Matrix (0.72x parallax depth) */
 [data-terminal-workbench-container]::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -10%;
+  right: -10%;
   bottom: 0;
-  height: 185px;
+  height: 175px;
   pointer-events: none;
   z-index: 21;
   mix-blend-mode: var(--sp-aurora-blend);
   opacity: var(--sp-stardust-opacity);
-  background-image: radial-gradient(circle, var(--sp-stardust-dot) 0.95px, transparent 1.35px);
-  background-size: 9px 9px;
+  translate: calc(var(--sp-horizon-shift, 0%) * 0.72) 0;
+  transition: translate 260ms var(--sp-ease-out);
+  will-change: translate;
+  background-image:
+    radial-gradient(circle, var(--sp-stardust-hot) 0.85px, transparent 1.25px),
+    radial-gradient(circle, var(--sp-stardust-dot) 0.9px, transparent 1.3px);
+  background-size:
+    27px 27px,
+    9px 9px;
+  background-position:
+    4.5px 4.5px,
+    0 0;
   mask-image: radial-gradient(
-    78% 92% at 50% 104%,
+    76% 92% at 50% 104%,
     rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.42) 48%,
-    transparent 76%
+    rgba(0, 0, 0, 0.38) 46%,
+    transparent 74%
   );
   -webkit-mask-image: radial-gradient(
-    78% 92% at 50% 104%,
+    76% 92% at 50% 104%,
     rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.42) 48%,
-    transparent 76%
+    rgba(0, 0, 0, 0.38) 46%,
+    transparent 74%
   );
 }
 
 /* ----------------------------------------------------------------------------
-   7. Native Chat — Composer Horizon Aurora, Flanking Streaks & Faceted Bubbles
+   8. Native Chat — Atmospheric Horizon, Diffused Composer Bloom, Faceted Bubbles & Rail
    ---------------------------------------------------------------------------- */
 [data-native-chat-root] {
   position: relative;
@@ -798,42 +922,68 @@ nav.bg-worktree-sidebar button::before {
 [data-native-chat-root]::before {
   content: '';
   position: absolute;
-  left: -4%;
-  right: -4%;
+  left: -10%;
+  right: -10%;
   bottom: 0;
-  height: 250px;
-  background-image:
-    var(--sp-prism-streaks-left), var(--sp-prism-streaks-right), var(--sp-horizon-aurora);
-  background-repeat: no-repeat;
-  opacity: var(--sp-aurora-opacity);
+  height: calc(var(--sp-aurora-height) + 20px);
   pointer-events: none;
   z-index: 0;
+  mix-blend-mode: var(--sp-aurora-blend);
+  opacity: var(--sp-aurora-opacity);
   transform-origin: 50% 100%;
-  animation: sp-aurora-breathe 15s ease-in-out infinite;
+  translate: var(--sp-horizon-shift, 0%) 0;
+  transition:
+    translate 260ms var(--sp-ease-out),
+    opacity 320ms var(--sp-ease-out);
+  will-change: transform, translate;
+  background-image: var(--sp-horizon-rim), var(--sp-horizon-aurora);
+  background-size:
+    100% 1.5px,
+    100% 100%;
+  background-position:
+    center bottom,
+    center bottom;
+  background-repeat: no-repeat;
+  animation: sp-aurora-breathe 16s ease-in-out infinite;
+}
+
+[data-native-chat-root][data-native-chat-working='true']::before {
+  opacity: calc(var(--sp-aurora-opacity) * 1.18);
 }
 
 [data-native-chat-root]::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -10%;
+  right: -10%;
   bottom: 0;
-  height: 195px;
+  height: 185px;
   pointer-events: none;
   z-index: 0;
+  mix-blend-mode: var(--sp-aurora-blend);
   opacity: var(--sp-stardust-opacity);
-  background-image: radial-gradient(circle, var(--sp-stardust-dot) 0.95px, transparent 1.35px);
-  background-size: 9px 9px;
+  translate: calc(var(--sp-horizon-shift, 0%) * 0.72) 0;
+  transition: translate 260ms var(--sp-ease-out);
+  will-change: translate;
+  background-image:
+    radial-gradient(circle, var(--sp-stardust-hot) 0.85px, transparent 1.25px),
+    radial-gradient(circle, var(--sp-stardust-dot) 0.9px, transparent 1.3px);
+  background-size:
+    27px 27px,
+    9px 9px;
+  background-position:
+    4.5px 4.5px,
+    0 0;
   mask-image: radial-gradient(
-    80% 94% at 50% 104%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
+    78% 92% at 50% 104%,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.4) 48%,
     transparent 76%
   );
   -webkit-mask-image: radial-gradient(
-    80% 94% at 50% 104%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
+    78% 92% at 50% 104%,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.4) 48%,
     transparent 76%
   );
 }
@@ -843,41 +993,38 @@ nav.bg-worktree-sidebar button::before {
   z-index: 1;
 }
 
-/* Composer Flanking Prismatic Light Streaks right beside the input box */
+/* Avoid double-stacking horizon mist & stardust when Native Chat mounts inside the workbench */
+[data-terminal-workbench-container] [data-native-chat-root]::before,
+[data-terminal-workbench-container] [data-native-chat-root]::after {
+  display: none;
+}
+
+/* Broad, soft diffused chromatic bloom centered beneath the Native Chat composer */
 .native-chat-composer-gutter {
   position: relative;
 }
 
-.native-chat-composer-gutter::before,
-.native-chat-composer-gutter::after {
+.native-chat-composer-gutter::before {
   content: '';
   position: absolute;
-  top: -18px;
-  bottom: -10px;
-  width: 64px;
+  left: 50%;
+  bottom: -14px;
+  width: min(calc(var(--chat-content-max-width, 760px) + 140px), 106%);
+  height: 112px;
+  transform: translateX(-50%);
   pointer-events: none;
   z-index: 0;
-  mix-blend-mode: var(--sp-aurora-blend);
-  opacity: 0.85;
-  transition: opacity 220ms var(--sp-ease-out);
+  background: var(--sp-composer-bloom);
+  filter: blur(22px);
+  opacity: 0.72;
+  transition: opacity 260ms var(--sp-ease-out);
 }
 
-.native-chat-composer-gutter::before {
-  left: max(0px, calc(50% - var(--chat-content-max-width, 760px) / 2 - 54px));
-  background: var(--sp-composer-flank-left);
-}
-
-.native-chat-composer-gutter::after {
-  right: max(0px, calc(50% - var(--chat-content-max-width, 760px) / 2 - 54px));
-  background: var(--sp-composer-flank-right);
-}
-
-.native-chat-composer-gutter:focus-within::before,
-.native-chat-composer-gutter:focus-within::after {
+.native-chat-composer-gutter:focus-within::before {
   opacity: 1;
 }
 
-/* Sculpted Smoked-Glass Floating Composer */
+/* Sculpted Smoked-Glass Floating Composer (::before = top 1px refraction, ::after = live prism rim) */
 .native-chat-composer-card {
   position: relative;
   z-index: 2;
@@ -886,48 +1033,31 @@ nav.bg-worktree-sidebar button::before {
   background-image: var(--sp-sheen);
   border-color: var(--sp-hairline) !important;
   box-shadow: var(--sp-composer-shadow) !important;
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(148%);
+  -webkit-backdrop-filter: blur(18px) saturate(148%);
   transition:
     border-color 180ms var(--sp-ease-out),
-    box-shadow 200ms var(--sp-ease-out),
+    box-shadow 220ms var(--sp-ease-out),
     background-color 180ms ease;
 }
 
 .native-chat-composer-card::before {
   content: '';
   position: absolute;
-  left: 10%;
-  right: 10%;
+  left: 12%;
+  right: 12%;
   top: 0;
-  height: 1.5px;
-  border-radius: 999px;
-  background: var(--sp-top-refraction);
-  opacity: 0.92;
-  pointer-events: none;
-}
-
-.native-chat-composer-card::after {
-  content: '';
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 0;
   height: 1px;
   border-radius: 999px;
   background: var(--sp-top-refraction);
-  opacity: 0.45;
+  opacity: 0.9;
   pointer-events: none;
-  transition: opacity 200ms ease;
+  z-index: 26;
 }
 
 .native-chat-composer-card:focus-within {
-  border-color: color-mix(in srgb, var(--primary) 48%, transparent) !important;
+  border-color: color-mix(in srgb, var(--primary) 46%, transparent) !important;
   box-shadow: var(--sp-composer-focus-shadow) !important;
-}
-
-.native-chat-composer-card:focus-within::after {
-  opacity: 0.85;
 }
 
 /* Faceted User Message Bubbles */
@@ -941,70 +1071,423 @@ nav.bg-worktree-sidebar button::before {
 /* Code Blocks & Approval Cards */
 [data-native-chat-code-block] {
   border-radius: 11px !important;
+  background-color: var(--sp-code-well-bg) !important;
   border: 1px solid var(--sp-hairline) !important;
   box-shadow: inset 0 1px 0 var(--sp-specular-soft);
 }
 
-[data-native-chat-approval-card='true'] {
+[data-native-chat-approval-card='true'],
+[data-native-chat-question-card] {
+  position: relative;
   border-radius: 13px !important;
   background-image: var(--sp-sheen);
   border-color: var(--sp-hairline-strong) !important;
   box-shadow: var(--sp-card-shadow);
 }
 
-/* Bot Home Hero Banner */
+[data-native-chat-approval-card='true']::before,
+[data-native-chat-question-card]::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: var(--sp-top-refraction);
+  opacity: 0.82;
+  pointer-events: none;
+  z-index: 26;
+}
+
+/* Bot Home Floating Identity Pill (preserves Orca's native position: absolute & pill shape) */
 [data-bot-home-banner] {
-  position: relative;
-  border-radius: 14px !important;
-  background-image: var(--sp-sheen);
-  border: 1px solid var(--sp-hairline) !important;
-  box-shadow: var(--sp-card-shadow) !important;
-  overflow: hidden;
+  background-color: var(--sp-overlay-bg) !important;
+  background-image: var(--sp-overlay-sheen);
+  border: 1px solid var(--sp-overlay-border) !important;
+  box-shadow: var(--sp-overlay-shadow) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
 }
 
 [data-bot-home-banner]::before {
   content: '';
   position: absolute;
-  left: 10%;
-  right: 10%;
+  left: 18%;
+  right: 18%;
   top: 0;
-  height: 1.5px;
+  height: 1px;
   background: var(--sp-top-refraction);
-  opacity: 0.82;
+  opacity: 0.78;
   pointer-events: none;
+  z-index: 26;
+}
+
+/* Native Chat Right-Edge History Minimap Rail & Frosted Preview */
+[data-native-chat-rail] [data-native-chat-rail-tick][aria-current='true'] > span {
+  background-color: var(--primary) !important;
+  box-shadow: var(--sp-bar-glow);
+}
+
+[data-native-chat-rail] [data-native-chat-rail-tick]:hover > span {
+  background-color: color-mix(in srgb, var(--primary) 82%, var(--foreground)) !important;
+}
+
+[data-native-chat-rail-preview] {
+  background-color: var(--sp-overlay-bg) !important;
+  background-image: var(--sp-overlay-sheen);
+  border-color: var(--sp-overlay-border) !important;
+  box-shadow: var(--sp-overlay-shadow) !important;
+  backdrop-filter: blur(20px) saturate(148%);
+  -webkit-backdrop-filter: blur(20px) saturate(148%);
 }
 
 /* ----------------------------------------------------------------------------
-   8. Settings Page — Elevated Smoked-Glass Sections & Tactile Controls
+   9. Living Cursor-Tracked 1.5px Prismatic Rim Light (Golden Anchor Surfaces)
+      ::after is strictly reserved for the cursor-tracked rim across every
+      anchor surface. Never override position on Radix portaled overlays.
    ---------------------------------------------------------------------------- */
-[data-settings-card] .bg-card,
-[data-settings-card] .rounded-xl.border {
+:is(
+    [data-sp-prism-rim='true'],
+    .native-chat-composer-card,
+    [data-native-chat-approval-card='true'],
+    [data-native-chat-question-card],
+    [data-tab-group-strip-id] .bg-pill-active-bg,
+    [data-settings-group-card],
+    [data-settings-card] .rounded-xl.border,
+    [data-settings-card] .bg-card,
+    [data-slot='card']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *) {
+  position: relative;
+}
+
+:is(
+    [data-sp-prism-rim='true'],
+    .native-chat-composer-card,
+    [data-native-chat-approval-card='true'],
+    [data-native-chat-question-card],
+    [data-bot-home-banner],
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='hover-card-content'],
+    [data-tab-group-strip-id] .bg-pill-active-bg,
+    [data-settings-group-card],
+    [data-settings-card] .rounded-xl.border,
+    [data-settings-card] .bg-card,
+    [data-slot='card']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *) {
+  --sp-rim-x: -9999px;
+  --sp-rim-y: -9999px;
+}
+
+:is(
+    [data-sp-prism-rim='true'],
+    .native-chat-composer-card,
+    [data-native-chat-approval-card='true'],
+    [data-native-chat-question-card],
+    [data-bot-home-banner],
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='hover-card-content'],
+    [data-tab-group-strip-id] .bg-pill-active-bg,
+    [data-settings-group-card],
+    [data-settings-card] .rounded-xl.border,
+    [data-settings-card] .bg-card,
+    [data-slot='card']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--sp-rim-x, -9999px) var(--sp-rim-y, -9999px),
+    var(--sp-spectrum)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms var(--sp-ease-out);
+}
+
+:is(
+    [data-sp-prism-rim='true'],
+    .native-chat-composer-card,
+    [data-native-chat-approval-card='true'],
+    [data-native-chat-question-card],
+    [data-bot-home-banner],
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='hover-card-content'],
+    [data-tab-group-strip-id] .bg-pill-active-bg,
+    [data-settings-group-card],
+    [data-settings-card] .rounded-xl.border,
+    [data-settings-card] .bg-card,
+    [data-slot='card']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *)[data-sp-rim-hot='1']::after {
+  opacity: var(--sp-rim-opacity);
+}
+
+/* ----------------------------------------------------------------------------
+   10. Unified Smoked-Glass Overlays, Command Palette, Menus & Tooltips
+   ---------------------------------------------------------------------------- */
+[data-slot='dialog-overlay']:not(.plugin-security-chrome):not(.plugin-security-chrome *) {
+  background-color: var(--sp-scrim);
+}
+
+:is(
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content'],
+    [data-slot='hover-card-content'],
+    [data-slot='tooltip-content']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *) {
+  background-color: var(--sp-overlay-bg) !important;
+  background-image: var(--sp-overlay-sheen);
+  backdrop-filter: blur(20px) saturate(148%);
+  -webkit-backdrop-filter: blur(20px) saturate(148%);
+  border-color: var(--sp-overlay-border) !important;
+  box-shadow: var(--sp-overlay-shadow) !important;
+}
+
+:is([data-slot='dialog-content'], [data-slot='command-dialog-content']):not(
+    .plugin-security-chrome
+  ):not(.plugin-security-chrome *) {
+  border-radius: 16px !important;
+}
+
+/* Static 1px top-edge prismatic refraction on overlays (::after stays free for live cursor rim) */
+:is(
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='hover-card-content'],
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content']
+  ):not(.plugin-security-chrome):not(.plugin-security-chrome *)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 26;
+  background: var(--sp-top-refraction);
+}
+
+/* Command Palette & Jump Palette selected row: smoked-glass pill + 2px glowing left bar */
+[data-slot='command-item'][data-selected='true'],
+[data-slot='command-item'].jump-palette-item[data-selected='true'],
+.dark [data-slot='command-item'][data-selected='true'],
+.dark [data-slot='command-item'].jump-palette-item[data-selected='true'] {
+  position: relative;
+  background-color: var(--sp-selected-bg) !important;
+  background-image: var(--sp-sheen) !important;
+  box-shadow: var(--sp-selected-shadow) !important;
+  color: var(--foreground) !important;
+}
+
+[data-slot='command-item'][data-selected='true']::before,
+[data-slot='command-item'].jump-palette-item[data-selected='true']::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--sp-bar);
+  box-shadow: var(--sp-bar-glow);
+  pointer-events: none;
+}
+
+/* Tapered optical laser separators inside menus & palettes */
+[data-slot='dropdown-menu-separator'],
+[data-slot='context-menu-separator'],
+[data-slot='command-separator'] {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sp-hairline-strong) 16%,
+    var(--sp-hairline-strong) 84%,
+    transparent 100%
+  ) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   11. Settings Page — Elevated Optical Cards & Tactile Controls
+   ---------------------------------------------------------------------------- */
+[data-settings-group-card],
+[data-settings-card] .rounded-xl.border,
+[data-settings-card] .bg-card {
+  background-color: var(--card);
   background-image: var(--sp-sheen);
   border-color: var(--sp-hairline) !important;
   box-shadow: var(--sp-section-shadow);
 }
 
+[data-settings-group-body] [data-settings-row] {
+  border-top-color: var(--sp-hairline) !important;
+}
+
+/* Recessed segmented tracks + lifted specular active thumbs with cobalt micro-underline */
+[data-slot='segmented-control'],
 [data-settings-card] [role='tablist'],
 [data-settings-card] [role='radiogroup'],
 [data-right-sidebar-open] [role='tablist'] {
-  background-color: var(--sp-well-bg);
-  border: 1px solid var(--sp-hairline);
+  background-color: var(--sp-well-bg) !important;
+  border: 1px solid var(--sp-hairline) !important;
   box-shadow: var(--sp-well-shadow);
+  border-radius: 8px;
 }
 
+[data-slot='segmented-control'] > button,
+[data-settings-card] [role='tab'],
+[data-settings-card] [role='radio'] {
+  position: relative;
+  border-radius: 6px;
+  transition:
+    background-color 140ms var(--sp-ease-out),
+    color 130ms ease,
+    box-shadow 160ms var(--sp-ease-out),
+    transform 110ms var(--sp-ease-spring);
+}
+
+[data-slot='segmented-control'] > button[aria-checked='true'],
 [data-settings-card] [role='tab'][aria-selected='true'],
 [data-settings-card] [role='radio'][aria-checked='true'],
 [data-right-sidebar-open] [role='tab'][aria-selected='true'] {
+  background-color: var(--sp-thumb-bg) !important;
   background-image: var(--sp-sheen);
+  color: var(--foreground) !important;
   box-shadow: var(--sp-pill-shadow);
 }
 
+[data-slot='segmented-control'] > button[aria-checked='true']::after,
+[data-settings-card] [role='tab'][aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 1px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--sp-bar);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+/* Tactile Selects, Comboboxes & Form Inputs */
+[data-slot='select-trigger'],
+[data-settings-card] button[role='combobox'],
+[data-settings-card] [data-slot='input'] {
+  background-color: var(--sp-control-bg) !important;
+  background-image: var(--sp-sheen);
+  border-color: var(--sp-hairline) !important;
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
+  transition:
+    background-color 140ms var(--sp-ease-out),
+    border-color 140ms ease,
+    box-shadow 160ms ease;
+}
+
+[data-slot='select-trigger']:hover,
+[data-settings-card] button[role='combobox']:hover,
+[data-settings-card] [data-slot='input']:hover {
+  border-color: var(--sp-hairline-strong) !important;
+}
+
+[data-slot='select-trigger']:focus-visible,
+[data-settings-card] button[role='combobox']:focus-visible,
+[data-settings-card] [data-slot='input']:focus-visible {
+  border-color: color-mix(in srgb, var(--primary) 54%, var(--sp-hairline-strong)) !important;
+  box-shadow:
+    inset 0 1px 0 var(--sp-specular),
+    0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Optical Cobalt Switches */
+[data-slot='switch'][data-state='unchecked'],
+[data-slot='switch-indicator'][data-state='unchecked'] {
+  background-color: var(--sp-well-bg) !important;
+  border-color: var(--sp-hairline-strong) !important;
+  box-shadow: var(--sp-well-shadow);
+}
+
+[data-slot='switch'][data-state='checked'],
+[data-slot='switch-indicator'][data-state='checked'] {
+  background-color: var(--primary) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 10px -2px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+[data-slot='switch'] [data-slot='switch-thumb'],
+[data-slot='switch-indicator'] [data-slot='switch-thumb'] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
 /* ----------------------------------------------------------------------------
-   9. Markdown Editor & Rich Document Optics
+   12. Markdown Editor & Rich Document Optics
    ---------------------------------------------------------------------------- */
 .rich-markdown-editor-toolbar {
-  background: color-mix(in srgb, var(--background) 88%, transparent) !important;
+  position: relative;
+  z-index: 4;
+  background: color-mix(in srgb, var(--editor-surface) 88%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   box-shadow: inset 0 -1px 0 var(--sp-hairline) !important;
+}
+
+/* Soft 18px downward scroll-dissolve veil beneath the sticky formatting toolbar */
+.rich-markdown-editor-toolbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--editor-surface) 86%, transparent) 0%,
+    transparent 100%
+  );
 }
 
 .rich-markdown-toolbar-button {
@@ -1018,76 +1501,139 @@ nav.bg-worktree-sidebar button::before {
 .rich-markdown-toolbar-button:hover,
 .rich-markdown-toolbar-button.is-active {
   border-color: var(--sp-hairline) !important;
+  background-color: var(--sp-selected-bg) !important;
   background-image: var(--sp-sheen);
   box-shadow: var(--sp-pill-shadow);
 }
 
-/* Signature 2px luminous cobalt-to-iris blockquote rail */
-:is(.ProseMirror, .markdown-content, .native-chat-markdown) blockquote {
+/* Refined typographic rhythm */
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content) :is(h1, h2, h3) {
+  letter-spacing: -0.022em;
+  color: var(--foreground);
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content)
+  :is(ul, ol)
+  > li::marker {
+  color: var(--primary);
+}
+
+/* Quiet cobalt-veil blockquotes with delicate 2px cobalt-to-iris vertical rail */
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  blockquote {
   position: relative;
   border-left: 0 !important;
   border-radius: 3px 10px 10px 3px;
-  background-image: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--primary) 9%, transparent) 0%,
-    color-mix(in srgb, var(--primary) 2.5%, transparent) 68%,
-    transparent 100%
-  ) !important;
+  background-color: transparent !important;
+  background-image: var(--sp-quote-bg) !important;
+  padding: 0.55rem 1rem 0.55rem 1.05rem;
 }
 
-:is(.ProseMirror, .markdown-content, .native-chat-markdown) blockquote::before {
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  blockquote::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 2px;
-  bottom: 2px;
-  width: 2.5px;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
   border-radius: 999px;
-  background: var(--sp-bar);
-  box-shadow: var(--sp-bar-glow);
+  background: linear-gradient(180deg, var(--primary) 0%, rgba(155, 114, 203, 0.82) 100%);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--primary) 36%, transparent);
   pointer-events: none;
 }
 
-/* Luminous cobalt inline code chips */
-:is(.ProseMirror, .markdown-content, .native-chat-markdown) :not(pre) > code {
+/* Faceted rounded tables with tonal headers & whisper-thin hairlines */
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--sp-hairline) !important;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  :is(th, td),
+.dark
+  :is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  :is(th, td) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--sp-hairline) !important;
+  border-right: 1px solid var(--sp-hairline) !important;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  :is(th, td):last-child {
+  border-right: 0 !important;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  tr:last-child
+  > :is(th, td) {
+  border-bottom: 0 !important;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  th {
+  background-color: var(--sp-table-head-bg) !important;
+  background-image: var(--sp-sheen);
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content) tr:nth-child(odd) td {
+  background-color: var(--sp-table-stripe-bg) !important;
+}
+
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  tbody
+  tr:hover
+  > td {
+  background-color: color-mix(in srgb, var(--primary) 5.5%, transparent) !important;
+}
+
+/* Luminous cobalt inline code chips & sculpted deep code blocks */
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  :not(pre)
+  > code {
   color: var(--sp-code-fg) !important;
   background-color: var(--sp-code-bg) !important;
   border: 1px solid var(--sp-code-border) !important;
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
   border-radius: 6px;
   padding: 0.1em 0.38em;
 }
 
-/* Refined markdown tables */
-:is(.ProseMirror, .markdown-content, .native-chat-markdown) table {
-  border-color: var(--sp-hairline) !important;
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content) pre {
+  background-color: var(--sp-code-well-bg) !important;
+  border: 1px solid var(--sp-hairline) !important;
   border-radius: 10px;
-  overflow: hidden;
-  font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 1px 0 var(--sp-specular-soft),
+    0 8px 20px -12px rgba(0, 0, 0, 0.44);
 }
 
-:is(.ProseMirror, .markdown-content, .native-chat-markdown) tbody tr:hover {
-  background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+/* Tapered laser horizontal rules */
+:is(.rich-markdown-editor, .markdown-body, .ProseMirror, .markdown-content, .native-chat-markdown)
+  hr {
+  height: 1px;
+  border: 0 !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sp-hairline-strong) 18%,
+    var(--sp-hairline-strong) 82%,
+    transparent 100%
+  ) !important;
 }
 
 /* ----------------------------------------------------------------------------
-   10. Unified Smoked-Glass Overlays, Dialogs, Tooltips, Buttons, Keycaps & Scrollbars
+   13. Tactile Buttons, Sculpted Keycaps, Scrollbars, Motion/Blur & Security Guard
    ---------------------------------------------------------------------------- */
-[data-slot='popover-content'],
-[data-slot='dropdown-menu-content'],
-[data-slot='dropdown-menu-sub-content'],
-[data-slot='dialog-content'],
-[data-slot='tooltip-content'] {
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border-color: var(--sp-hairline-strong) !important;
-  box-shadow: var(--sp-overlay-shadow) !important;
-}
-
-[data-slot='dialog-content'] {
-  border-radius: 16px !important;
-  background-image: var(--sp-sheen);
-}
-
 [data-slot='button'] {
   transition:
     background-color 140ms var(--sp-ease-out),
@@ -1101,15 +1647,36 @@ nav.bg-worktree-sidebar button::before {
   transform: scale(0.975);
 }
 
-[data-slot='button'][data-variant='default'] {
+[data-slot='button'][data-variant='default']:not(.plugin-security-chrome *) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 62%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px -4px color-mix(in srgb, var(--primary) 45%, transparent);
+    0 4px 14px -4px color-mix(in srgb, var(--primary) 46%, transparent);
 }
 
-/* Sculpted Keycaps */
+:is(
+  [data-slot='button'][data-variant='outline'],
+  [data-slot='button'][data-variant='secondary']
+):not(.plugin-security-chrome *) {
+  background-image: var(--sp-sheen);
+  border-color: var(--sp-hairline);
+  box-shadow: inset 0 1px 0 var(--sp-specular-soft);
+}
+
+:is(
+    [data-slot='button'][data-variant='outline'],
+    [data-slot='button'][data-variant='secondary']
+  ):not(.plugin-security-chrome *):hover:not(:disabled) {
+  border-color: var(--sp-hairline-strong);
+  box-shadow: inset 0 1px 0 var(--sp-specular);
+}
+
+/* Sculpted physical keycaps */
 kbd {
+  color: var(--sp-kbd-fg) !important;
   background: var(--sp-kbd-bg) !important;
+  border-width: 1px;
+  border-style: solid;
   border-color: var(--sp-kbd-border) !important;
   box-shadow: var(--sp-kbd-shadow) !important;
 }
@@ -1130,16 +1697,47 @@ kbd {
   background-color: var(--sp-scroll-thumb-hover) !important;
 }
 
-/* Respect reduced-motion preference */
+/* Pause ambient aurora animations gracefully when window is blurred */
+html[data-window-blurred='true'] [data-terminal-workbench-container]::before,
+html[data-window-blurred='true'] [data-native-chat-root]::before {
+  animation-play-state: paused !important;
+}
+
+/* Respect reduced visual effects & prefers-reduced-motion */
+html[data-reduce-effects] [data-terminal-workbench-container]::before,
+html[data-reduce-effects] [data-native-chat-root]::before {
+  animation: none !important;
+}
+
+html[data-reduce-effects] [data-sp-rim-hot='1']::after {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-terminal-workbench-container]::before,
   [data-native-chat-root]::before {
     animation: none !important;
+    translate: none !important;
+  }
+
+  [data-terminal-workbench-container]::after,
+  [data-native-chat-root]::after {
+    translate: none !important;
+  }
+
+  [data-sp-rim-hot='1']::after {
+    display: none !important;
   }
 }
 
-/* Keep security & plugin approval dialogs untouched */
+/* Keep host-owned security & plugin trust dialogs 100% untouched */
 .plugin-security-chrome,
 .plugin-security-chrome * {
   backdrop-filter: none !important;
+}
+
+.plugin-security-chrome::before,
+.plugin-security-chrome::after,
+.plugin-security-chrome *::after {
+  --sp-rim-opacity: 0;
 }
