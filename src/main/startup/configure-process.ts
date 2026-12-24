@@ -227,7 +227,10 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
   if (process.argv.includes('--use-main-profile')) {
-    app.setPath('userData', join(app.getPath('appData'), 'orca'))
+    app.setPath(
+      'userData',
+      join(app.getPath('appData'), process.platform === 'darwin' ? 'Orca' : 'orca')
+    )
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH

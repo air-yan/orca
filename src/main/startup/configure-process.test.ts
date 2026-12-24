@@ -1,16 +1,27 @@
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
+import { app } from 'electron'
 import { captureOrcaRootTraceAtEntry } from '../agent-hooks/installation/orca-root-trace'
 import {
+  configureDevUserDataPath,
   configureOrcaUserDataPathEnv,
   patchPackagedProcessPath,
   shouldDisableHttp2ForElectronNetworking
 } from './configure-process'
+import {
+  getDevInstanceIdentity,
+  shouldApplyPreReadyAppName
+} from './profile-startup/dev-instance-identity'
 import { readActiveProfileId } from './network-compatibility/http1-compatibility-profile-state'
 
 vi.mock('electron', () => ({
-  app: { isPackaged: true, getPath: () => '/qa/user-data', getName: () => 'Orca' }
+  app: {
+    isPackaged: true,
+    getPath: vi.fn((name: string) => (name === 'appData' ? '/qa/app-data' : '/qa/user-data')),
+    setPath: vi.fn(),
+    getName: () => 'Orca'
+  }
 }))
 vi.mock('../agent-hooks/installation/orca-root-trace', () => ({
   captureOrcaRootTraceAtEntry: vi.fn(),
@@ -30,10 +41,13 @@ const originalPath = process.env.PATH
 const originalPathCapital = process.env.Path
 
 const originalUserDataPath = process.env.ORCA_USER_DATA_PATH
+const originalArgv = [...process.argv]
 
 afterEach(() => {
   vi.mocked(readActiveProfileId).mockReset()
   vi.mocked(captureOrcaRootTraceAtEntry).mockReset()
+  vi.mocked(app.setPath).mockReset()
+  process.argv = [...originalArgv]
   if (originalUserDataPath === undefined) {
     delete process.env.ORCA_USER_DATA_PATH
   } else {
@@ -80,4 +94,21 @@ it('a saved launch reads no profile index before the instance lock', () => {
   expect(captureOrcaRootTraceAtEntry).toHaveBeenCalledTimes(1)
   shouldDisableHttp2ForElectronNetworking()
   expect(readActiveProfileId).toHaveBeenCalledTimes(1)
+})
+
+it('uses packaged Orca casing on macOS and lowercase orca elsewhere for --use-main-profile', () => {
+  process.argv = [...originalArgv, '--use-main-profile']
+
+  Object.defineProperty(process, 'platform', { configurable: true, value: 'darwin' })
+  configureDevUserDataPath(true)
+  expect(app.setPath).toHaveBeenLastCalledWith('userData', join('/qa/app-data', 'Orca'))
+
+  Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
+  configureDevUserDataPath(true)
+  expect(app.setPath).toHaveBeenLastCalledWith('userData', join('/qa/app-data', 'orca'))
+
+  const identity = getDevInstanceIdentity(true)
+  expect(identity.appName).toBe('Orca')
+  expect(identity.isDev).toBe(false)
+  expect(shouldApplyPreReadyAppName(identity)).toBe(true)
 })
