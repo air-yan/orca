@@ -1,6 +1,7 @@
 # CRLF shebangs break Vite's SSR transform.
 /config/scripts/**/*.mjs text eol=lf
-# Git Bash reads this script on Windows packaging and WSL runners.
+# Git Bash / macOS shells require LF line endings in all shell scripts.
+*.sh text eol=lf
 /.github/actions/install-node-dependencies/complete-checkout.sh text eol=lf
 /src/cli/skills/guides/**/*.md text eol=lf
 /src/cli/skills/stubs/**/*.md text eol=lf
